@@ -2,6 +2,13 @@
 
 import React, { useState, useEffect } from "react";
 import { X, Clock, AlertCircle, MessageCircle, Gift, ShieldAlert, ArrowRight, Loader2, CheckCircle2 } from "lucide-react";
+import {
+  BOX50_PRODUCT,
+  CATALOG_PRICES,
+  buildWhatsAppUrl,
+  formatEur,
+  formatEurShort,
+} from "@/config/catalog.config";
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -26,9 +33,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [errorMessage, setErrorMessage] = useState("");
 
   // Single static product specifications
-  const PRODUCT_NAME = "Caja Premium de 50 tequeños crudos";
-  const PRODUCT_DESC = "Caja de 50 unidades";
-  const FIXED_PRICE = 45;
+  const PRODUCT_NAME = BOX50_PRODUCT.name;
+  const PRODUCT_DESC = BOX50_PRODUCT.description;
+  const FIXED_PRICE = CATALOG_PRICES.box50Price;
 
   // Lock body scroll on mobile when modal is active
   useEffect(() => {
@@ -95,7 +102,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const handleEmergencyWhatsApp = () => {
     const text = `¡Hola! Me acabo de apuntar a la lista de espera para la ${PRODUCT_NAME} (posición #${waitlistNumber}), pero tengo un cumpleaños/evento urgente este fin de semana. ¿Queda alguna cancelación de última hora en el obrador?`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    window.open(buildWhatsAppUrl(text), "_blank");
   };
 
   return (
@@ -162,7 +169,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
                 <div className="text-right">
                   <span className="text-[10px] uppercase text-emerald-400 font-bold block">Precio Congelado</span>
-                  <span className="text-sm font-black text-white font-mono">{FIXED_PRICE},00 €</span>
+                  <span className="text-sm font-black text-white font-mono">{formatEur(FIXED_PRICE)}</span>
                 </div>
               </div>
 
@@ -259,7 +266,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   </p>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="font-display font-black text-xl text-[#FFB703]">{FIXED_PRICE},00 €</div>
+                  <div className="font-display font-black text-xl text-[#FFB703]">{formatEur(FIXED_PRICE)}</div>
                   <span className="text-[10px] text-emerald-400 font-semibold block">Envío refrigerado inc.</span>
                 </div>
               </div>
@@ -317,7 +324,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </label>
                 <input
                   type="text"
-                  placeholder="Ej. Madrid 28001 / Valencia"
+                  placeholder="Ej. Málaga 29001 / Marbella"
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   className="w-full bg-[#080B10] border border-white/10 rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-white placeholder-white/30 focus:border-[#FFB703] focus:outline-none transition-colors"
@@ -337,7 +344,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
               <div className="flex justify-between text-sm font-bold text-white pt-1.5 border-t border-white/5">
                 <span>Total a Pagar:</span>
-                <span className="text-[#FFB703] font-display text-lg font-black">{FIXED_PRICE},00 €</span>
+                <span className="text-[#FFB703] font-display text-lg font-black">{formatEur(FIXED_PRICE)}</span>
               </div>
             </div>
 
@@ -354,7 +361,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </>
               ) : (
                 <>
-                  <span>Comprar Caja - 45€</span>
+                  <span>Comprar Caja - {formatEurShort(FIXED_PRICE)}</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}

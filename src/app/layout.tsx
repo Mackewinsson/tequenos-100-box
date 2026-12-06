@@ -1,5 +1,13 @@
 import type { Metadata } from "next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  BOX50_PRODUCT,
+  BOX50_UNIT_PRICE,
+  CATALOG_PRICES,
+  SITE_CONFIG,
+  formatEur,
+  formatEurShort,
+} from "@/config/catalog.config";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -17,24 +25,30 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tequebox.es"),
-  title: "Caja Premium de 50 Tequeños Crudos • 45 € | TEQUEBOX Obrador",
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  title: `${BOX50_PRODUCT.name} • ${formatEurShort(CATALOG_PRICES.box50Price)} | ${SITE_CONFIG.brandName}`,
   description:
-    "50 Tequeños de queso blanco llanero auténtico por solo 45 € (0,90 €/ud). Formato de 50 unidades crudas ultracongeladas con salsa tártara de regalo. Listos en 6 minutos. Transporte refrigerado 24/48h.",
+    `${CATALOG_PRICES.box50Units} Tequeños de queso blanco llanero auténtico por solo ${formatEurShort(CATALOG_PRICES.box50Price)} (${formatEur(BOX50_UNIT_PRICE)}/ud). Formato de ${CATALOG_PRICES.box50Units} unidades crudas ultracongeladas con salsa tártara de regalo. Listos en 6 minutos. Transporte refrigerado 24/48h en ${SITE_CONFIG.region}.`,
   keywords: [
-    "tequeños",
-    "caja 50 tequeños",
+    "tequeños málaga",
+    "tequeños costa del sol",
+    `caja ${CATALOG_PRICES.box50Units} tequeños`,
     "tequeños crudos",
-    "tequeños 45 euros",
-    "tequeños queso blanco",
-    "comprar tequeños espana",
-    "tequeños catering fiesta",
+    `tequeños ${CATALOG_PRICES.box50Price} euros`,
+    "tequeños queso blanco llanero",
+    "comprar tequeños málaga",
+    "tequeños catering fiesta málaga",
     "tequeños airfryer",
   ],
+  alternates: {
+    canonical: SITE_CONFIG.siteUrl,
+  },
   openGraph: {
-    title: "50 Tequeños Crudos por 45 € • TEQUEBOX",
+    title: `${CATALOG_PRICES.box50Units} Tequeños Crudos por ${formatEurShort(CATALOG_PRICES.box50Price)} • ${SITE_CONFIG.brandName}`,
     description:
-      "Auténtico queso blanco llanero que funde y estira. 50 unidades crudas ultracongeladas por 45 € con envío refrigerado 24/48h.",
+      `Auténtico queso blanco llanero que funde y estira. ${CATALOG_PRICES.box50Units} unidades crudas ultracongeladas por ${formatEurShort(CATALOG_PRICES.box50Price)} con envío refrigerado 24/48h en ${SITE_CONFIG.region}.`,
+    url: SITE_CONFIG.siteUrl,
+    siteName: SITE_CONFIG.brandName,
     type: "website",
     locale: "es_ES",
     images: [
@@ -42,7 +56,7 @@ export const metadata: Metadata = {
         url: "/images/hero-platter.jpg",
         width: 1200,
         height: 900,
-        alt: "Caja Premium de 50 Tequeños Crudos",
+        alt: BOX50_PRODUCT.name,
       },
     ],
   },

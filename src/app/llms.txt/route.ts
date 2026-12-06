@@ -1,0 +1,47 @@
+import {
+  BOX50_PRODUCT,
+  BOX50_UNIT_PRICE,
+  BOX100_UNIT_PRICE,
+  CATALOG_PRICES,
+  HORECA_BOX100_UNIT_PRICE,
+  SITE_CONFIG,
+  formatEur,
+} from "@/config/catalog.config";
+import { SEO_PAGES } from "@/data/seo-pages";
+
+export async function GET() {
+  const lines: string[] = [
+    `# ${SITE_CONFIG.brandName} (${SITE_CONFIG.siteUrl})`,
+    "",
+    `> Obrador artesanal de tequeños venezolanos de queso blanco llanero con reparto refrigerado (-18 °C) en 24/48h en ${SITE_CONFIG.region}.`,
+    "",
+    "## Catálogo y Precios Oficiales",
+    `- ${BOX50_PRODUCT.name}: ${formatEur(CATALOG_PRICES.box50Price)} (${formatEur(BOX50_UNIT_PRICE)}/ud, antes ${formatEur(CATALOG_PRICES.box50CompareAt)}, incluye salsa tártara artesana).`,
+    `- Caja Gran Formato (${CATALOG_PRICES.box100Units} unidades crudas): ${formatEur(CATALOG_PRICES.box100Price)} (${formatEur(BOX100_UNIT_PRICE)}/ud).`,
+    `- Caja HORECA Hostelería (${CATALOG_PRICES.horecaBox100Units} unidades crudas): ${formatEur(CATALOG_PRICES.horecaBox100Price)} (${formatEur(HORECA_BOX100_UNIT_PRICE)}/ud).`,
+    "",
+    "## Quesos Venezolanos por Kilo",
+    ...CATALOG_PRICES.cheeses.map(
+      (c) => `- ${c.name}: ${formatEur(c.pricePerKg, 0)}/kg — ${c.meltProfile}. Ideal para: ${c.bestFor}.`,
+    ),
+    "",
+    "## Contacto y Pedidos",
+    `- Web: ${SITE_CONFIG.siteUrl}`,
+    `- Email: ${SITE_CONFIG.email}`,
+    `- Zona de entrega: ${SITE_CONFIG.region} (Marbella, Fuengirola, Benalmádena, Torremolinos, Estepona, Mijas, Nerja y Málaga capital).`,
+    "",
+    "## Guías y Páginas de Referencia",
+    `- [Inicio](${SITE_CONFIG.siteUrl}/): Oferta principal Caja ${CATALOG_PRICES.box50Units} tequeños crudos y calculadora de eventos.`,
+    ...SEO_PAGES.map(
+      (p) => `- [${p.h1}](${SITE_CONFIG.siteUrl}${p.path}): ${p.directAnswer}`,
+    ),
+    "",
+  ];
+
+  return new Response(lines.join("\n"), {
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      "Cache-Control": "public, max-age=3600, s-maxage=3600",
+    },
+  });
+}

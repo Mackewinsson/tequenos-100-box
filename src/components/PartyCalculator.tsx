@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { Users, Calculator, Utensils, Sparkles, ArrowRight } from "lucide-react";
+import { Calculator, Utensils, Sparkles, ArrowRight } from "lucide-react";
+import {
+  BOX50_PRODUCT,
+  CATALOG_PRICES,
+  formatEur,
+  formatEurShort,
+} from "@/config/catalog.config";
 
 interface PartyCalculatorProps {
   onOpenCheckout: () => void;
@@ -25,14 +31,14 @@ export const PartyCalculator: React.FC<PartyCalculatorProps> = ({ onOpenCheckout
       label: "4 – 6 personas",
       type: "Cena o Picoteo Intenso",
       unitsPerPerson: "8 – 12",
-      costPerPerson: "7,50 €",
+      costPerPerson: formatEur(CATALOG_PRICES.box50Price / 6),
       description: "Ración muy abundante para auténticos amantes del queso.",
     },
     medium: {
       label: "8 – 10 personas",
       type: "Reunión de Amigos / Cumpleaños",
       unitsPerPerson: "5 – 6",
-      costPerPerson: "4,50 €",
+      costPerPerson: formatEur(CATALOG_PRICES.box50Price / 10),
       description: "La ración perfecta para picar y triunfar en cualquier reunión.",
       popular: true,
     },
@@ -40,7 +46,7 @@ export const PartyCalculator: React.FC<PartyCalculatorProps> = ({ onOpenCheckout
       label: "12 – 15 personas",
       type: "Fiesta Grande / Pica-pica",
       unitsPerPerson: "3 – 4",
-      costPerPerson: "3,00 €",
+      costPerPerson: formatEur(CATALOG_PRICES.box50Price / 15),
       description: "Aperitivo gourmet abundante para complementar tu mesa.",
     },
   };
@@ -58,7 +64,7 @@ export const PartyCalculator: React.FC<PartyCalculatorProps> = ({ onOpenCheckout
             Matemática de la Fiesta
           </div>
           <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-[#FFFDF5] mb-3">
-            50 Tequeños resuelven tu reunión <br className="hidden sm:inline" />
+            {CATALOG_PRICES.box50Units} Tequeños resuelven tu reunión <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFB703] to-[#FB8500]">
               por menos de lo que cuesta una ronda
             </span>
@@ -139,9 +145,9 @@ export const PartyCalculator: React.FC<PartyCalculatorProps> = ({ onOpenCheckout
           {/* Quick CTA strip */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/10">
             <div>
-              <span className="text-xs text-white/50 block">Caja Premium de 50 tequeños crudos:</span>
+              <span className="text-xs text-white/50 block">{BOX50_PRODUCT.name}:</span>
               <span className="text-2xl font-black text-white font-display">
-                45,00 € <span className="text-xs text-emerald-400 font-normal ml-1">Envío frío 24/48h incluido</span>
+                {formatEur(CATALOG_PRICES.box50Price)} <span className="text-xs text-emerald-400 font-normal ml-1">Envío frío 24/48h incluido</span>
               </span>
             </div>
 
@@ -150,7 +156,7 @@ export const PartyCalculator: React.FC<PartyCalculatorProps> = ({ onOpenCheckout
               className="w-full sm:w-auto flex items-center justify-center gap-2 bg-[#FFB703] hover:bg-[#FB8500] text-black font-extrabold text-sm px-6 py-3 rounded-xl shadow-lg transition-all active:scale-95 cursor-pointer"
             >
               <Sparkles className="w-4 h-4 fill-black" />
-              <span>Comprar Caja - 45€</span>
+              <span>Comprar Caja - {formatEurShort(CATALOG_PRICES.box50Price)}</span>
               <ArrowRight className="w-4 h-4 ml-0.5" />
             </button>
           </div>

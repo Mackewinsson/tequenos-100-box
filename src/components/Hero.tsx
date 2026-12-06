@@ -3,6 +3,15 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { Sparkles, ShieldCheck, Clock, Snowflake, Star, ArrowRight } from "lucide-react";
+import {
+  BOX50_DISCOUNT_PERCENT,
+  BOX50_PRODUCT,
+  BOX50_UNIT_PRICE,
+  CATALOG_PRICES,
+  buildWhatsAppUrl,
+  formatEur,
+  formatEurShort,
+} from "@/config/catalog.config";
 
 interface HeroProps {
   onOpenCheckout: () => void;
@@ -31,9 +40,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
 
             {/* H1 Main Headline - Single Product Focus */}
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black font-display tracking-tight text-[#FFFDF7] leading-[1.12] mb-5">
-              50 Tequeños Crudos <br />
+              {CATALOG_PRICES.box50Units} Tequeños Crudos <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFB703] via-[#FB8500] to-[#FFD166]">
-                por 45 €.
+                por {formatEurShort(CATALOG_PRICES.box50Price)}.
               </span>{" "}
               <br />
               La fiesta está resuelta.
@@ -41,7 +50,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
 
             {/* Subheadline */}
             <p className="text-sm sm:text-base text-white/70 max-w-lg font-normal leading-relaxed mb-6">
-              Auténtico queso blanco llanero que funde y estira de verdad, envuelto en masa fina hojaldrada. Por solo <strong className="text-white font-semibold underline decoration-[#FFB703] decoration-2">0,90 € la unidad</strong>, con transporte en frío 24/48h y salsa tártara de regalo incluidos.
+              Auténtico queso blanco llanero que funde y estira de verdad, envuelto en masa fina hojaldrada. Por solo <strong className="text-white font-semibold underline decoration-[#FFB703] decoration-2">{formatEur(BOX50_UNIT_PRICE)} la unidad</strong>, con transporte en frío 24/48h y salsa tártara de regalo incluidos.
             </p>
 
             {/* Price Transparency Card */}
@@ -49,14 +58,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
               <div>
                 <span className="text-[11px] uppercase tracking-wider text-white/50 block font-semibold">Producto Único</span>
                 <div className="flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-[#FFB703] font-display">45,00 €</span>
-                  <span className="text-xs line-through text-white/40">60,00 €</span>
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950/70 border border-emerald-500/30 px-2 py-0.5 rounded-full">-25%</span>
+                  <span className="text-3xl font-black text-[#FFB703] font-display">{formatEur(CATALOG_PRICES.box50Price)}</span>
+                  <span className="text-xs line-through text-white/40">{formatEur(CATALOG_PRICES.box50CompareAt)}</span>
+                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-950/70 border border-emerald-500/30 px-2 py-0.5 rounded-full">-{BOX50_DISCOUNT_PERCENT}%</span>
                 </div>
               </div>
               <div className="text-right border-l border-white/10 pl-4">
                 <span className="text-[11px] uppercase tracking-wider text-white/50 block font-semibold">Coste unitario</span>
-                <span className="text-2xl font-black text-[#FFFDF7] font-mono">0,90 €</span>
+                <span className="text-2xl font-black text-[#FFFDF7] font-mono">{formatEur(BOX50_UNIT_PRICE)}</span>
                 <span className="text-[10px] text-white/50 block">por tequeño</span>
               </div>
             </div>
@@ -67,12 +76,14 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
                 onClick={onOpenCheckout}
                 className="group flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#FFB703] to-[#FB8500] hover:from-[#FB8500] hover:to-[#FFB703] text-black font-extrabold text-sm sm:text-base px-7 py-3.5 rounded-xl shadow-[0_10px_35px_rgba(255,183,3,0.3)] hover:shadow-[0_15px_45px_rgba(251,133,0,0.5)] transition-all active:scale-[0.98] cursor-pointer"
               >
-                <span>Comprar Caja - 45€</span>
+                <span>Comprar Caja - {formatEurShort(CATALOG_PRICES.box50Price)}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
               <a
-                href="https://wa.me/?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20la%20Caja%20Premium%20de%2050%20Teque%C3%B1os%20Crudos%20por%2045%E2%82%AC"
+                href={buildWhatsAppUrl(
+                  `Hola, quiero hacer un pedido de la ${BOX50_PRODUCT.name} por ${formatEurShort(CATALOG_PRICES.box50Price)}`,
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-white font-semibold text-xs sm:text-sm border border-white/10 transition-colors"
@@ -165,7 +176,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
                     </div>
 
                     <div className="bg-[#E63946] text-white font-black text-[11px] uppercase tracking-wider px-3 py-1 rounded-xl shadow-lg">
-                      Solo 45 €
+                      Solo {formatEurShort(CATALOG_PRICES.box50Price)}
                     </div>
                   </div>
                 </div>
@@ -174,11 +185,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
                 <div className="p-3 pt-4 flex items-center justify-between text-xs">
                   <div>
                     <span className="text-white/40 block text-[10px] uppercase">Formato</span>
-                    <strong className="text-white font-semibold">Caja Premium de 50 tequeños crudos (1.250 g)</strong>
+                    <strong className="text-white font-semibold">
+                      {BOX50_PRODUCT.name} ({CATALOG_PRICES.box50WeightGrams.toLocaleString("es-ES")} g)
+                    </strong>
                   </div>
                   <div className="text-right">
                     <span className="text-white/40 block text-[10px] uppercase">Precio Total</span>
-                    <strong className="text-lg font-black text-[#FFB703] font-display">45,00 €</strong>
+                    <strong className="text-lg font-black text-[#FFB703] font-display">{formatEur(CATALOG_PRICES.box50Price)}</strong>
                   </div>
                 </div>
 

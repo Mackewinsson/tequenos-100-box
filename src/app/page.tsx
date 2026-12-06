@@ -11,6 +11,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { CheckoutModal } from "@/components/CheckoutModal";
+import { HomeJsonLd } from "@/components/aeo/JsonLd";
 
 export default function Home() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -25,6 +26,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#0A0E14] text-[#FFFDF5] selection:bg-[#FFB703] selection:text-black">
+      <HomeJsonLd />
       {/* Navigation */}
       <Navbar onOpenCheckout={handleOpenCheckout} />
 

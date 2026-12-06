@@ -2,6 +2,13 @@
 
 import React from "react";
 import { Sparkles, ShoppingBag, MessageCircle } from "lucide-react";
+import {
+  BOX50_PRODUCT,
+  CATALOG_PRICES,
+  SITE_CONFIG,
+  buildWhatsAppUrl,
+  formatEurShort,
+} from "@/config/catalog.config";
 
 interface NavbarProps {
   onOpenCheckout: () => void;
@@ -14,7 +21,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
       <div className="bg-gradient-to-r from-[#FFB703] via-[#FB8500] to-[#E63946] text-black font-semibold text-xs py-1.5 px-4 text-center">
         <span className="inline-flex items-center gap-1.5 font-bold tracking-tight">
           <Sparkles className="w-3.5 h-3.5 fill-black shrink-0" />
-          Envíos refrigerados 24/48h a toda la península • <strong>Caja Premium de 50 tequeños crudos por 45€</strong>
+          Envíos refrigerados 24/48h en {SITE_CONFIG.region} • <strong>{BOX50_PRODUCT.name} por {formatEurShort(CATALOG_PRICES.box50Price)}</strong>
         </span>
       </div>
 
@@ -24,14 +31,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
         {/* Brand Logo */}
         <a href="#" className="flex items-center gap-2.5 group">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FFB703] via-[#FB8500] to-[#D97706] flex items-center justify-center font-black text-black text-sm shadow-[0_0_20px_rgba(255,183,3,0.35)] group-hover:scale-105 transition-transform">
-            TQ
+            {SITE_CONFIG.brandShort}
           </div>
           <div className="flex flex-col">
             <span className="font-extrabold text-base tracking-tight font-display text-[#FFFDF7]">
-              TEQUE<span className="text-[#FFB703]">BOX</span>
+              Tequeños <span className="text-[#FFB703]">Málaga</span>
             </span>
             <span className="text-[9px] text-white/50 uppercase tracking-widest -mt-1 font-semibold">
-              Obrador Artesanal
+              {SITE_CONFIG.brandTagline}
             </span>
           </div>
         </a>
@@ -49,7 +56,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
         {/* Action CTAs */}
         <div className="flex items-center gap-2.5">
           <a
-            href="https://wa.me/?text=Hola%20quiero%20informacion%20de%20la%20Caja%20Premium%20de%2050%20teque%C3%B1os%20crudos%20por%2045%E2%82%AC"
+            href={buildWhatsAppUrl(
+              `Hola, quiero información de la ${BOX50_PRODUCT.name} por ${formatEurShort(CATALOG_PRICES.box50Price)}`,
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-500/20 hover:bg-emerald-900/60 transition-colors whitespace-nowrap"
@@ -63,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
             className="flex items-center gap-2 bg-[#FFB703] hover:bg-[#FB8500] text-black font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl transition-all shadow-[0_0_20px_rgba(255,183,3,0.3)] hover:shadow-[0_0_30px_rgba(251,133,0,0.5)] active:scale-95 cursor-pointer whitespace-nowrap"
           >
             <ShoppingBag className="w-4 h-4" />
-            <span>Comprar Caja - 45€</span>
+            <span>Comprar Caja - {formatEurShort(CATALOG_PRICES.box50Price)}</span>
           </button>
         </div>
       </nav>

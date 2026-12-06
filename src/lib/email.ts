@@ -1,9 +1,10 @@
 import { Resend } from "resend";
+import { SITE_CONFIG } from "@/config/catalog.config";
 import type { LeadRecord } from "@/lib/leads";
 
 const resendApiKey = process.env.RESEND_API_KEY?.trim() ?? "";
 const fromAddress =
-  process.env.RESEND_FROM_EMAIL?.trim() || "TEQUEBOX <onboarding@resend.dev>";
+  process.env.RESEND_FROM_EMAIL?.trim() || `${SITE_CONFIG.brandName} <onboarding@resend.dev>`;
 const notifyAddress = process.env.LEADS_NOTIFY_EMAIL?.trim() || "";
 
 function getResendClient(): Resend | null {
@@ -26,7 +27,7 @@ function waitlistConfirmationHtml(lead: LeadRecord): string {
         Compensación por la espera: 1 tarro de salsa tártara artesana gratis.
       </p>
       <p>Te avisaremos el próximo lunes a las 10:00 cuando abra la nueva hornada.</p>
-      <p style="color: #64748b; font-size: 13px;">— Equipo TEQUEBOX</p>
+      <p style="color: #64748b; font-size: 13px;">— Equipo ${SITE_CONFIG.brandName}</p>
     </div>
   `;
 }
@@ -81,7 +82,7 @@ export async function sendWaitlistEmails(lead: LeadRecord): Promise<{
       {
         from: fromAddress,
         to: lead.email,
-        subject: `TEQUEBOX · Plaza #${lead.waitlistPosition} reservada`,
+        subject: `${SITE_CONFIG.brandName} · Plaza #${lead.waitlistPosition} reservada`,
         html: waitlistConfirmationHtml(lead),
       },
       { idempotencyKey: `waitlist-confirm/${lead.id}` },

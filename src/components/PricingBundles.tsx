@@ -1,8 +1,14 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import { Sparkles, Check, ArrowRight, Truck, Gift, ShieldCheck } from "lucide-react";
+import {
+  BOX50_PRODUCT,
+  BOX50_UNIT_PRICE,
+  CATALOG_PRICES,
+  formatEur,
+  formatEurShort,
+} from "@/config/catalog.config";
 
 interface PricingBundlesProps {
   onOpenCheckout: () => void;
@@ -45,20 +51,20 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({ onOpenCheckout }
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-black font-display text-[#FFFDF7] mb-2">
-              Caja Premium de 50 tequeños crudos
+              {BOX50_PRODUCT.name}
             </h3>
             <p className="text-xs sm:text-sm text-white/70 leading-relaxed mb-6">
-              50 tequeños crudos de auténtico queso blanco llanero envueltos en masa fina hojaldrada. Ultracongelados al momento para que los disfrutes recién hechos en tu casa.
+              {CATALOG_PRICES.box50Units} tequeños crudos de auténtico queso blanco llanero envueltos en masa fina hojaldrada. Ultracongelados al momento para que los disfrutes recién hechos en tu casa.
             </p>
 
             {/* Price Box */}
             <div className="flex items-baseline gap-3 mb-4">
-              <span className="text-5xl font-black text-[#FFB703] font-display">45,00 €</span>
+              <span className="text-5xl font-black text-[#FFB703] font-display">{formatEur(CATALOG_PRICES.box50Price)}</span>
               <span className="text-xs text-white/50 font-semibold">/ caja completa</span>
             </div>
 
             <div className="bg-[#080B10] px-4 py-2.5 rounded-xl border border-[#FFB703]/30 text-xs font-mono text-[#FFB703] mb-6 flex justify-between items-center">
-              <span>Coste unitario: <strong>0,90 € / tequeño</strong></span>
+              <span>Coste unitario: <strong>{formatEur(BOX50_UNIT_PRICE)} / tequeño</strong></span>
               <span className="text-emerald-400 font-semibold text-[11px]">+ Salsa Tártara Incluida</span>
             </div>
 
@@ -83,12 +89,12 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({ onOpenCheckout }
             </ul>
           </div>
 
-          {/* Single High-Conversion Button: Comprar Caja - 45€ */}
+          {/* Single High-Conversion Button */}
           <button
             onClick={onOpenCheckout}
             className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#FFB703] to-[#FB8500] hover:from-[#FB8500] hover:to-[#FFB703] text-black font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-[0_10px_30px_rgba(255,183,3,0.3)] transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-2"
           >
-            <span>Comprar Caja - 45€</span>
+            <span>Comprar Caja - {formatEurShort(CATALOG_PRICES.box50Price)}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
 

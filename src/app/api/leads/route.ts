@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
+import { BOX50_PRODUCT, CATALOG_PRICES, SITE_CONFIG } from "@/config/catalog.config";
 import { sendWaitlistEmails } from "@/lib/email";
 import { createWaitlistLead, getWaitlistStats } from "@/lib/leads";
 
-const PRODUCT_DEFAULT = "Caja Premium de 50 tequeños crudos";
-const DESCRIPTION_DEFAULT = "Caja de 50 unidades";
-const PRICE_DEFAULT = 45;
+const PRODUCT_DEFAULT = BOX50_PRODUCT.name;
+const DESCRIPTION_DEFAULT = BOX50_PRODUCT.description;
+const PRICE_DEFAULT = CATALOG_PRICES.box50Price;
 
 export async function POST(request: Request) {
   try {
@@ -53,6 +54,19 @@ export async function POST(request: Request) {
     const emailResult = alreadyJoined
       ? { confirmationSent: false, ownerNotified: false, skippedReason: "already_joined" }
       : await sendWaitlistEmails(lead);
+
+    if (!alreadyJoined && SITE_CONFIG.leadWebhookUrl) {
+      fetch(SITE_CONFIG.leadWebhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: SITE_CONFIG.domain,
+          lead,
+        }),
+      }).catch((err) => {
+        console.error("[LEAD] webhook error:", err);
+      });
+    }
 
     console.info(
       `[LEAD] ${alreadyJoined ? "existing" : "new"} ${lead.id} #${lead.waitlistPosition} email=${emailResult.confirmationSent}`,

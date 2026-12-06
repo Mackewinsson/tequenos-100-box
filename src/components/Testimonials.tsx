@@ -71,7 +71,7 @@ export const Testimonials: React.FC = () => {
 
                 <Quote className="w-6 h-6 text-white/10 mb-2" />
                 <p className="text-xs sm:text-sm text-white/80 leading-relaxed mb-6 italic">
-                  "{rev.quote}"
+                  &ldquo;{rev.quote}&rdquo;
                 </p>
               </div>
 

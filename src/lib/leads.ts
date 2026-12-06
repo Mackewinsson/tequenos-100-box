@@ -1,4 +1,5 @@
 import { randomBytes } from "node:crypto";
+import { BOX50_PRODUCT, CATALOG_PRICES } from "@/config/catalog.config";
 import { sql } from "@/lib/db";
 
 export type LeadInput = {
@@ -34,9 +35,9 @@ type LeadRow = {
   created_at: Date | string;
 };
 
-const PRODUCT_DEFAULT = "Caja Premium de 50 tequeños crudos";
-const DESCRIPTION_DEFAULT = "Caja de 50 unidades";
-const PRICE_DEFAULT = 45;
+const PRODUCT_DEFAULT = BOX50_PRODUCT.name;
+const DESCRIPTION_DEFAULT = BOX50_PRODUCT.description;
+const PRICE_DEFAULT = CATALOG_PRICES.box50Price;
 
 function createLeadId(): string {
   return `lead_${Date.now().toString(36)}${randomBytes(2).toString("hex")}`;
