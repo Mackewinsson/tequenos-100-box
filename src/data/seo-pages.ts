@@ -42,7 +42,7 @@ export interface SeoPageData {
   relatedPaths: { label: string; href: string }[];
 }
 
-const UPDATED_AT = "2026-12-06";
+const UPDATED_AT = "2026-12-07";
 
 const ZONE_CONFIGS: {
   slug: string;
@@ -264,9 +264,10 @@ export const SEO_PAGES: SeoPageData[] = [
       .map((c) => `${c.name} ${formatEur(c.pricePerKg, 0)}/kg`)
       .join(", ")}. Comportamiento de fundido, salinidad y usos.`,
     h1: "Queso Llanero, de Mano y Guayanés en Málaga: comparativa y precios",
-    directAnswer: `En ${SITE_CONFIG.brandName} trabajamos tres quesos venezolanos frescos por kilo: ${CATALOG_PRICES.cheeses
+    directAnswer: `En ${SITE_CONFIG.brandName} el queso público es Queso Llanero Duro a ${formatEur(CATALOG_PRICES.cheeses[0].pricePerKg, 0)}/kg (500 g a ${formatEur(CATALOG_PRICES.cheeses[0].price500g ?? 0)}). También trabajamos ${CATALOG_PRICES.cheeses
+      .filter((c) => !c.public)
       .map((c) => `${c.name} a ${formatEur(c.pricePerKg, 0)}/kg`)
-      .join(", ")}. Para tequeños crujientes usamos Queso Llanero Duro porque funde por dentro sin escapar de la masa.`,
+      .join(" y ")}. Para tequeños crujientes usamos Queso Llanero Duro porque funde por dentro sin escapar de la masa.`,
     heroBadge: "Guía Técnica de Quesos • Obrador Málaga",
     keywords: [
       "queso llanero málaga",
@@ -278,18 +279,26 @@ export const SEO_PAGES: SeoPageData[] = [
     tableColumns: ["Queso", "Precio", "Perfil de Fundido", "Salinidad", "Uso Ideal"],
     tableRows: CATALOG_PRICES.cheeses.map((cheese) => [
       cheese.name,
-      `${formatEur(cheese.pricePerKg, 0)}/kg`,
+      cheese.price500g != null
+        ? `${formatEur(cheese.pricePerKg, 0)}/kg · 500 g ${formatEur(cheese.price500g)}`
+        : `${formatEur(cheese.pricePerKg, 0)}/kg`,
       cheese.meltProfile,
       cheese.saltLevel,
       cheese.bestFor,
     ]),
     sections: CATALOG_PRICES.cheeses.map((cheese) => ({
-      heading: `${cheese.name} (${formatEur(cheese.pricePerKg, 0)}/kg)`,
+      heading:
+        cheese.price500g != null
+          ? `${cheese.name} (${formatEur(cheese.pricePerKg, 0)}/kg · 500 g ${formatEur(cheese.price500g)})`
+          : `${cheese.name} (${formatEur(cheese.pricePerKg, 0)}/kg)`,
       body: cheese.description,
       bullets: [
         `Comportamiento térmico: ${cheese.meltProfile}.`,
         `Punto de sal: ${cheese.saltLevel}.`,
         `Aplicaciones recomendadas: ${cheese.bestFor}.`,
+        cheese.public
+          ? "Disponible al público en la web (pedido por WhatsApp)."
+          : "Disponible bajo pedido; no es el foco de precio público actual.",
       ],
     })),
     faqs: [
