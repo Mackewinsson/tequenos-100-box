@@ -39,7 +39,7 @@ export default function Home() {
       {/* Quality, Zero Leaks & 6 Min Prep */}
       <ProductAnatomy />
 
-      {/* Single Product Pricing Section: Caja Premium de 50 tequeños crudos (45 €) */}
+      {/* Public pricing: tequeños packs (50/100) + queso llanero */}
       <PricingBundles onOpenCheckout={handleOpenCheckout} />
 
       {/* Social Proof & Customer Reviews */}

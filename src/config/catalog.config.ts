@@ -27,29 +27,43 @@ export interface CheeseCatalogItem {
   saltLevel: string;
   bestFor: string;
   description: string;
+  /** Half-kilo sell price when offered as 500 g. */
+  price500g?: number;
+  /** Whether this cheese is shown on the public pricing section. */
+  public: boolean;
 }
 
-// Ajusta aquí los precios de tu agenda en un solo sitio
+/**
+ * Sell prices only (what customers pay). Keep supplier purchase costs
+ * out of this file — it ships to the browser and this repo is public.
+ *
+ * Public focus: tequeños packs + queso llanero.
+ */
 export const CATALOG_PRICES = {
   box50Price: 45,
   box50CompareAt: 60,
   box50Units: 50,
   box50WeightGrams: 1250,
-  box100Price: 82,
+
+  box100Price: 85,
   box100Units: 100,
+
   horecaBox100Price: 75,
   horecaBox100Units: 100,
+
   cheeses: [
     {
       id: "queso-llanero-duro",
       name: "Queso Llanero Duro",
       pricePerKg: 16,
+      price500g: 8.5,
       unit: "€/kg",
       meltProfile: "Funde sin escurrirse, mantiene estructura firme",
       saltLevel: "Medio-alto tradicional",
       bestFor: "Tequeños, arepas, cachapas y rallado",
       description:
         "Queso blanco prensado de pasta firme y sabor lácteo intenso. Es el queso estándar de nuestros tequeños porque resiste la fritura sin abrir la masa.",
+      public: true,
     },
     {
       id: "queso-de-mano",
@@ -61,6 +75,7 @@ export const CATALOG_PRICES = {
       bestFor: "Cachapas, arepas rellenas y tequeños gourmet",
       description:
         "Queso fresco hilado artesanalmente en capas suaves y húmedas, con textura sedosa y fundido inmediato.",
+      public: false,
     },
     {
       id: "queso-guayanes",
@@ -72,9 +87,16 @@ export const CATALOG_PRICES = {
       bestFor: "Arepas, tequeños especiales y tablas calientes",
       description:
         "Queso blanco tierno de cuajada fresca y humedad alta, muy apreciado por su cremosidad natural al calentarse.",
+      public: false,
     },
   ] satisfies CheeseCatalogItem[],
 } as const;
+
+export const PUBLIC_CHEESES = CATALOG_PRICES.cheeses.filter((c) => c.public);
+
+export const QUESO_LLANERO = CATALOG_PRICES.cheeses.find(
+  (c) => c.id === "queso-llanero-duro",
+)!;
 
 export const BOX50_UNIT_PRICE =
   CATALOG_PRICES.box50Price / CATALOG_PRICES.box50Units;
@@ -99,6 +121,14 @@ export const BOX50_PRODUCT = {
   units: CATALOG_PRICES.box50Units,
   unitPrice: BOX50_UNIT_PRICE,
   weightGrams: CATALOG_PRICES.box50WeightGrams,
+} as const;
+
+export const BOX100_PRODUCT = {
+  name: `Caja Gran Formato de ${CATALOG_PRICES.box100Units} tequeños crudos`,
+  description: `Caja de ${CATALOG_PRICES.box100Units} unidades`,
+  price: CATALOG_PRICES.box100Price,
+  units: CATALOG_PRICES.box100Units,
+  unitPrice: BOX100_UNIT_PRICE,
 } as const;
 
 export function formatEur(amount: number, decimals = 2): string {

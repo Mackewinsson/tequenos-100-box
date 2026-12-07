@@ -2,7 +2,10 @@ import React from "react";
 import {
   BOX50_PRODUCT,
   BOX50_UNIT_PRICE,
+  BOX100_PRODUCT,
+  BOX100_UNIT_PRICE,
   CATALOG_PRICES,
+  QUESO_LLANERO,
   SITE_CONFIG,
 } from "@/config/catalog.config";
 import type { SeoPageData } from "@/data/seo-pages";
@@ -61,6 +64,59 @@ export function HomeJsonLd() {
           price: CATALOG_PRICES.box50Price.toFixed(2),
           availability: "https://schema.org/InStock",
           seller: { "@id": STORE_ID },
+        },
+      },
+      {
+        "@type": "Product",
+        "@id": `${SITE_CONFIG.siteUrl}/#product-box100`,
+        name: BOX100_PRODUCT.name,
+        description: `${CATALOG_PRICES.box100Units} tequeños crudos de queso blanco llanero (${BOX100_UNIT_PRICE.toFixed(2).replace(".", ",")} €/ud) con envío refrigerado 24/48h en ${SITE_CONFIG.region}.`,
+        image: `${SITE_CONFIG.siteUrl}/images/party-box.jpg`,
+        brand: {
+          "@type": "Brand",
+          name: SITE_CONFIG.brandName,
+        },
+        offers: {
+          "@type": "Offer",
+          url: `${SITE_CONFIG.siteUrl}/#precios`,
+          priceCurrency: "EUR",
+          price: CATALOG_PRICES.box100Price.toFixed(2),
+          availability: "https://schema.org/InStock",
+          seller: { "@id": STORE_ID },
+        },
+      },
+      {
+        "@type": "Product",
+        "@id": `${SITE_CONFIG.siteUrl}/#product-queso-llanero`,
+        name: QUESO_LLANERO.name,
+        description: QUESO_LLANERO.description,
+        brand: {
+          "@type": "Brand",
+          name: SITE_CONFIG.brandName,
+        },
+        offers: {
+          "@type": "AggregateOffer",
+          url: `${SITE_CONFIG.siteUrl}/#precios`,
+          priceCurrency: "EUR",
+          lowPrice: (QUESO_LLANERO.price500g ?? QUESO_LLANERO.pricePerKg).toFixed(2),
+          highPrice: QUESO_LLANERO.pricePerKg.toFixed(2),
+          offerCount: 2,
+          offers: [
+            {
+              "@type": "Offer",
+              name: `${QUESO_LLANERO.name} 1 kg`,
+              priceCurrency: "EUR",
+              price: QUESO_LLANERO.pricePerKg.toFixed(2),
+              availability: "https://schema.org/InStock",
+            },
+            {
+              "@type": "Offer",
+              name: `${QUESO_LLANERO.name} 500 g`,
+              priceCurrency: "EUR",
+              price: (QUESO_LLANERO.price500g ?? 0).toFixed(2),
+              availability: "https://schema.org/InStock",
+            },
+          ],
         },
       },
     ],

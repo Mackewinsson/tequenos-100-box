@@ -15,15 +15,21 @@ export async function GET() {
     "",
     `> Obrador artesanal de tequeños venezolanos de queso blanco llanero con reparto refrigerado (-18 °C) en 24/48h en ${SITE_CONFIG.region}.`,
     "",
-    "## Catálogo y Precios Oficiales",
+    "## Precios Públicos (particulares)",
     `- ${BOX50_PRODUCT.name}: ${formatEur(CATALOG_PRICES.box50Price)} (${formatEur(BOX50_UNIT_PRICE)}/ud, antes ${formatEur(CATALOG_PRICES.box50CompareAt)}, incluye salsa tártara artesana).`,
     `- Caja Gran Formato (${CATALOG_PRICES.box100Units} unidades crudas): ${formatEur(CATALOG_PRICES.box100Price)} (${formatEur(BOX100_UNIT_PRICE)}/ud).`,
+    `- Queso Llanero Duro: ${formatEur(CATALOG_PRICES.cheeses[0].pricePerKg, 0)}/kg · 500 g a ${formatEur(CATALOG_PRICES.cheeses[0].price500g ?? 0)}.`,
+    "",
+    "## Tarifas Hostelería (no destaque público)",
     `- Caja HORECA Hostelería (${CATALOG_PRICES.horecaBox100Units} unidades crudas): ${formatEur(CATALOG_PRICES.horecaBox100Price)} (${formatEur(HORECA_BOX100_UNIT_PRICE)}/ud).`,
     "",
     "## Quesos Venezolanos por Kilo",
-    ...CATALOG_PRICES.cheeses.map(
-      (c) => `- ${c.name}: ${formatEur(c.pricePerKg, 0)}/kg — ${c.meltProfile}. Ideal para: ${c.bestFor}.`,
-    ),
+    ...CATALOG_PRICES.cheeses.map((c) => {
+      const half =
+        c.price500g != null ? ` · 500 g ${formatEur(c.price500g)}` : "";
+      const visibility = c.public ? "público" : "catálogo";
+      return `- ${c.name} (${visibility}): ${formatEur(c.pricePerKg, 0)}/kg${half} — ${c.meltProfile}. Ideal para: ${c.bestFor}.`;
+    }),
     "",
     "## Contacto y Pedidos",
     `- Web: ${SITE_CONFIG.siteUrl}`,
