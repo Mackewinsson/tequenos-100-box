@@ -2,14 +2,25 @@ import { Resend } from "resend";
 import { SITE_CONFIG } from "@/config/catalog.config";
 import type { LeadRecord } from "@/lib/leads";
 
-const resendApiKey = process.env.RESEND_API_KEY?.trim() ?? "";
-const fromAddress =
-  process.env.RESEND_FROM_EMAIL?.trim() || `${SITE_CONFIG.brandName} <onboarding@resend.dev>`;
-const notifyAddress = process.env.LEADS_NOTIFY_EMAIL?.trim() || "";
+function cleanEnv(value: string | undefined): string {
+  const trimmed = value?.trim() ?? "";
+  if (
+    (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+    (trimmed.startsWith("'") && trimmed.endsWith("'"))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
 
-function getResendClient(): Resend | null {
-  if (!resendApiKey) return null;
-  return new Resend(resendApiKey);
+function getEmailConfig() {
+  return {
+    resendApiKey: cleanEnv(process.env.RESEND_API_KEY),
+    fromAddress:
+      cleanEnv(process.env.RESEND_FROM_EMAIL) ||
+      `${SITE_CONFIG.brandName} <onboarding@resend.dev>`,
+    notifyAddress: cleanEnv(process.env.LEADS_NOTIFY_EMAIL),
+  };
 }
 
 function orderConfirmationHtml(lead: LeadRecord): string {
@@ -67,8 +78,8 @@ export async function sendWaitlistEmails(lead: LeadRecord): Promise<{
   ownerNotified: boolean;
   skippedReason?: string;
 }> {
-  const resend = getResendClient();
-  if (!resend) {
+  const { resendApiKey, fromAddress, notifyAddress } = getEmailConfig();
+  if (!resendApiKey) {
     console.info(
       "[email] RESEND_API_KEY missing — skipped waitlist emails (local/sample mode)",
     );
@@ -79,44 +90,62 @@ export async function sendWaitlistEmails(lead: LeadRecord): Promise<{
     };
   }
 
+  const resend = new Resend(resendApiKey);
   let confirmationSent = false;
   let ownerNotified = false;
+  let skippedReason: string | undefined;
 
   if (lead.email) {
-    const { error } = await resend.emails.send(
-      {
-        from: fromAddress,
-        to: lead.email,
-        subject: `${SITE_CONFIG.brandName} · Pedido #${lead.waitlistPosition} registrado`,
-        html: orderConfirmationHtml(lead),
-      },
-      { idempotencyKey: `waitlist-confirm/${lead.id}` },
-    );
+    try {
+      const { error } = await resend.emails.send(
+        {
+          from: fromAddress,
+          to: lead.email,
+          replyTo: notifyAddress || SITE_CONFIG.email,
+          subject: `${SITE_CONFIG.brandName} · Pedido #${lead.waitlistPosition} registrado`,
+          html: orderConfirmationHtml(lead),
+        },
+        { idempotencyKey: `waitlist-confirm/${lead.id}` },
+      );
 
-    if (error) {
-      console.error("[email] confirmation failed:", error.message);
-    } else {
-      confirmationSent = true;
+      if (error) {
+        console.error("[email] confirmation failed:", error.message);
+        skippedReason = error.message;
+      } else {
+        confirmationSent = true;
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error("[email] confirmation threw:", message);
+      skippedReason = message;
     }
+  } else {
+    skippedReason = "missing_customer_email";
   }
 
   if (notifyAddress) {
-    const { error } = await resend.emails.send(
-      {
-        from: fromAddress,
-        to: notifyAddress,
-        subject: `Nuevo pedido #${lead.waitlistPosition} · ${lead.name} (${lead.product})`,
-        html: ownerNotifyHtml(lead),
-      },
-      { idempotencyKey: `waitlist-notify/${lead.id}` },
-    );
+    try {
+      const { error } = await resend.emails.send(
+        {
+          from: fromAddress,
+          to: notifyAddress,
+          replyTo: lead.email || undefined,
+          subject: `Nuevo pedido #${lead.waitlistPosition} · ${lead.name} (${lead.product})`,
+          html: ownerNotifyHtml(lead),
+        },
+        { idempotencyKey: `waitlist-notify/${lead.id}` },
+      );
 
-    if (error) {
-      console.error("[email] owner notify failed:", error.message);
-    } else {
-      ownerNotified = true;
+      if (error) {
+        console.error("[email] owner notify failed:", error.message);
+      } else {
+        ownerNotified = true;
+      }
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      console.error("[email] owner notify threw:", message);
     }
   }
 
-  return { confirmationSent, ownerNotified };
+  return { confirmationSent, ownerNotified, skippedReason };
 }

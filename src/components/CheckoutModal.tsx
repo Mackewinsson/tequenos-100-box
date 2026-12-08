@@ -52,6 +52,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [isLoading, setIsLoading] = useState(false);
   const [isRegistered, setIsRegistered] = useState(false);
   const [alreadyJoined, setAlreadyJoined] = useState(false);
+  const [confirmationSent, setConfirmationSent] = useState(false);
   const [orderNumber, setOrderNumber] = useState<number>(18);
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -119,6 +120,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const handleClose = () => {
     setIsRegistered(false);
     setAlreadyJoined(false);
+    setConfirmationSent(false);
     setErrorMessage("");
     setCustomQuantities(null);
     onClose();
@@ -168,6 +170,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       if (response.ok && data.success) {
         setOrderNumber(data.waitlistPosition || 18);
         setAlreadyJoined(Boolean(data.alreadyJoined));
+        setConfirmationSent(Boolean(data.email?.confirmationSent));
         setIsRegistered(true);
       } else {
         setErrorMessage(
@@ -228,7 +231,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </h3>
 
             <p className="text-xs sm:text-sm text-white/70 leading-relaxed mb-5">
-              Hemos guardado tu solicitud y te enviamos la confirmación por email.
+              {confirmationSent
+                ? "Hemos guardado tu solicitud y te enviamos la confirmación por email. "
+                : "Hemos guardado tu solicitud. "}
               Realizamos entregas exclusivamente en{" "}
               <strong className="text-white">Málaga capital los sábados</strong>.
             </p>

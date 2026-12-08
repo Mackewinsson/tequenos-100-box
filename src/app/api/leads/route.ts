@@ -51,9 +51,7 @@ export async function POST(request: Request) {
       notes,
     });
 
-    const emailResult = alreadyJoined
-      ? { confirmationSent: false, ownerNotified: false, skippedReason: "already_joined" }
-      : await sendWaitlistEmails(lead);
+    const emailResult = await sendWaitlistEmails(lead);
 
     if (!alreadyJoined && SITE_CONFIG.leadWebhookUrl) {
       fetch(SITE_CONFIG.leadWebhookUrl, {
@@ -69,7 +67,7 @@ export async function POST(request: Request) {
     }
 
     console.info(
-      `[LEAD] ${alreadyJoined ? "existing" : "new"} ${lead.id} #${lead.waitlistPosition} email=${emailResult.confirmationSent}`,
+      `[LEAD] new ${lead.id} #${lead.waitlistPosition} email=${emailResult.confirmationSent} owner=${emailResult.ownerNotified}${emailResult.skippedReason ? ` reason=${emailResult.skippedReason}` : ""}`,
     );
 
     return NextResponse.json({

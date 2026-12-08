@@ -77,11 +77,6 @@ export async function createWaitlistLead(
   input: LeadInput,
 ): Promise<{ lead: LeadRecord; alreadyJoined: boolean }> {
   const email = input.email.trim().toLowerCase();
-  const existing = email ? await findLeadByEmail(email) : null;
-  if (existing) {
-    return { lead: existing, alreadyJoined: true };
-  }
-
   const id = createLeadId();
   const name = input.name.trim() || "Anónimo";
   const phone = input.phone.trim();
@@ -96,25 +91,17 @@ export async function createWaitlistLead(
   );
   const waitlistPosition = Number(positionRows[0]?.next_position ?? 18);
 
-  try {
-    const rows = await sql<LeadRow>(
-      `insert into leads (
-        id, name, email, phone, city, product, description, price, notes, status, waitlist_position
-      ) values (
-        $1, $2, $3, $4, $5, $6, $7, $8, $9, 'waitlist_pending', $10
-      )
-      returning *`,
-      [id, name, email, phone, city, product, description, price, notes, waitlistPosition],
-    );
+  const rows = await sql<LeadRow>(
+    `insert into leads (
+      id, name, email, phone, city, product, description, price, notes, status, waitlist_position
+    ) values (
+      $1, $2, $3, $4, $5, $6, $7, $8, $9, 'waitlist_pending', $10
+    )
+    returning *`,
+    [id, name, email, phone, city, product, description, price, notes, waitlistPosition],
+  );
 
-    return { lead: mapLead(rows[0]), alreadyJoined: false };
-  } catch (error) {
-    const duplicate = email ? await findLeadByEmail(email) : null;
-    if (duplicate) {
-      return { lead: duplicate, alreadyJoined: true };
-    }
-    throw error;
-  }
+  return { lead: mapLead(rows[0]), alreadyJoined: false };
 }
 
 export async function getWaitlistStats(): Promise<{
