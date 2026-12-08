@@ -30,6 +30,10 @@ function orderConfirmationHtml(lead: LeadRecord): string {
         <strong>Entrega exclusiva en Málaga capital los sábados.</strong>
         Te escribiremos por WhatsApp o email para confirmar tu franja horaria de reparto para el próximo sábado.
       </p>
+      <p>
+        <strong>${SITE_CONFIG.paymentMethod}.</strong>
+        No cobramos por adelantado.
+      </p>
       <p style="color: #64748b; font-size: 13px;">— Equipo ${SITE_CONFIG.brandName}</p>
     </div>
   `;

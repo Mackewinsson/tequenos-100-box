@@ -27,6 +27,7 @@ import {
   formatEurShort,
 } from "@/config/catalog.config";
 import { CheckoutModal } from "@/components/CheckoutModal";
+import { CashOnDeliveryNote } from "@/components/CashOnDeliveryNote";
 import { Footer } from "@/components/Footer";
 
 const PAN_FAQS = [
@@ -45,6 +46,10 @@ const PAN_FAQS = [
   {
     q: "¿Puedo combinarlo con una caja de tequeños o queso llanero?",
     a: "Sí. Al hacer tu pedido para el reparto del sábado en Málaga capital puedes añadir tequeños o queso llanero en el mismo envío sin coste adicional de gestión.",
+  },
+  {
+    q: "¿Cómo se paga el Pan de Jamón?",
+    a: `${SITE_CONFIG.paymentMethod}. No cobramos por adelantado: pagas en mano cuando llega el reparto del sábado.`,
   },
 ];
 
@@ -255,6 +260,7 @@ export function PanDeJamonLandingClient() {
                   <Check className="w-4 h-4 text-[#FFB703] shrink-0" />
                   <span>Horneado fresco para entrega el sábado</span>
                 </li>
+                <CashOnDeliveryNote className="text-white/85" />
               </ul>
               <button
                 type="button"
@@ -294,6 +300,7 @@ export function PanDeJamonLandingClient() {
                   <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Listos en 6 minutos</span>
                 </li>
+                <CashOnDeliveryNote className="text-white/85" />
               </ul>
               <button
                 type="button"
@@ -328,6 +335,7 @@ export function PanDeJamonLandingClient() {
                   <Check className="w-4 h-4 text-[#FFB703] shrink-0" />
                   <span>No se escurre al freír o planchar</span>
                 </li>
+                <CashOnDeliveryNote className="text-white/85" />
               </ul>
               <button
                 type="button"

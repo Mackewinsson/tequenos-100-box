@@ -24,6 +24,7 @@ import {
   formatEurShort,
 } from "@/config/catalog.config";
 import { CheckoutModal } from "@/components/CheckoutModal";
+import { CashOnDeliveryNote } from "@/components/CashOnDeliveryNote";
 import { Footer } from "@/components/Footer";
 
 export function QuesosLandingClient() {
@@ -224,6 +225,7 @@ export function QuesosLandingClient() {
                   <Check className="w-4 h-4 text-[#FFB703] shrink-0" />
                   <span>Entrega el sábado en Málaga capital</span>
                 </li>
+                <CashOnDeliveryNote className="text-white/85" />
               </ul>
               <button
                 type="button"
@@ -262,6 +264,7 @@ export function QuesosLandingClient() {
                   <Check className="w-4 h-4 text-[#FFB703] shrink-0" />
                   <span>Entrega el sábado en Málaga capital</span>
                 </li>
+                <CashOnDeliveryNote className="text-white/85" />
               </ul>
               <button
                 type="button"
@@ -296,6 +299,7 @@ export function QuesosLandingClient() {
                   <Check className="w-4 h-4 text-emerald-400 shrink-0" />
                   <span>Salsa tártara incluida</span>
                 </li>
+                <CashOnDeliveryNote className="text-white/85" />
               </ul>
               <button
                 type="button"

@@ -15,10 +15,12 @@ import {
 import {
   CHECKOUT_PRODUCTS,
   type CheckoutProduct,
+  SITE_CONFIG,
   buildWhatsAppUrl,
   formatEur,
   formatEurShort,
 } from "@/config/catalog.config";
+import { CashOnDeliveryNote } from "@/components/CashOnDeliveryNote";
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -281,6 +283,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     los <strong>sábados</strong> en transporte refrigerado.
                   </span>
                 </div>
+                <div className="flex items-start gap-2 text-[#FFB703] bg-[#FFB703]/10 p-2.5 rounded-xl border border-[#FFB703]/25 mt-2">
+                  <CashOnDeliveryNote
+                    variant="inline"
+                    className="text-[11px] leading-snug font-semibold text-[#FFB703]"
+                  />
+                </div>
               </div>
             </div>
 
@@ -516,6 +524,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   SÁBADOS
                 </span>
               </div>
+              <div className="flex justify-between gap-2 text-white/60">
+                <span>Pago:</span>
+                <span className="font-semibold text-emerald-400 text-right">
+                  Efectivo a la entrega
+                </span>
+              </div>
               <div className="flex justify-between text-sm font-bold text-white pt-1.5 border-t border-white/5">
                 <span>Total:</span>
                 <span className="text-[#FFB703] font-display text-lg font-black">
@@ -545,8 +559,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </button>
 
             <p className="text-[11px] text-white/40 text-center">
-              Entrega exclusiva en Málaga capital los sábados • Sin cargos por
-              adelantado
+              Entrega exclusiva en Málaga capital los sábados •{" "}
+              {SITE_CONFIG.paymentMethod}
             </p>
           </form>
         )}

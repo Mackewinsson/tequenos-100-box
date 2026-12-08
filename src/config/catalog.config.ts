@@ -21,6 +21,8 @@ export const SITE_CONFIG = {
   leadWebhookUrl,
   region: "Málaga capital",
   deliverySchedule: "Entregas los sábados en Málaga capital",
+  /** Medio de pago único en todos los productos. */
+  paymentMethod: "Pago en efectivo al momento de la entrega",
 } as const;
 
 export type CheckoutProduct = {

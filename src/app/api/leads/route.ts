@@ -84,7 +84,7 @@ export async function POST(request: Request) {
       },
       message: alreadyJoined
         ? "Ya teníamos un pedido tuyo registrado. Lo hemos recuperado con tu mismo número."
-        : "Pedido registrado. Entregamos los sábados en Málaga capital; te confirmaremos tu franja por WhatsApp.",
+        : "Pedido registrado. Entregamos los sábados en Málaga capital; pago en efectivo a la entrega. Te confirmaremos tu franja por WhatsApp.",
     });
   } catch (error) {
     console.error("Error in /api/leads:", error);
