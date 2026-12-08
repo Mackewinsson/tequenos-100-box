@@ -64,6 +64,9 @@ export const CATALOG_PRICES = {
   horecaBox100Price: 75,
   horecaBox100Units: 100,
 
+  panDeJamonPrice: 22,
+  panDeJamonWeightGrams: 1000,
+
   cheeses: [
     {
       id: "queso-llanero-duro",
@@ -144,6 +147,14 @@ export const BOX100_PRODUCT = {
   unitPrice: BOX100_UNIT_PRICE,
 } as const;
 
+export const PAN_DE_JAMON_PRODUCT = {
+  name: "Pan de Jamón Artesanal",
+  description:
+    "Pan de jamón venezolano tradicional (~1 kg) con jamón ahumado, tocineta, pasas y aceitunas rellenas",
+  price: CATALOG_PRICES.panDeJamonPrice,
+  weightGrams: CATALOG_PRICES.panDeJamonWeightGrams,
+} as const;
+
 export const CHECKOUT_PRODUCTS = {
   box50: {
     id: "box-50",
@@ -172,6 +183,13 @@ export const CHECKOUT_PRODUCTS = {
     description: "500 g de queso blanco prensado fresco envasado al vacío",
     price: QUESO_LLANERO.price500g ?? 8.5,
     badge: "Queso fresco · 500 g",
+  },
+  panDeJamon: {
+    id: "pan-de-jamon",
+    name: PAN_DE_JAMON_PRODUCT.name,
+    description: PAN_DE_JAMON_PRODUCT.description,
+    price: PAN_DE_JAMON_PRODUCT.price,
+    badge: "Pan de Jamón · Artesanal",
   },
 } satisfies Record<string, CheckoutProduct>;
 

@@ -63,6 +63,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
             Queso Llanero
           </Link>
 
+          <Link
+            href="/pan-de-jamon"
+            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-[#FFB703] bg-white/[0.04] border border-white/10 transition-colors whitespace-nowrap"
+          >
+            Pan de Jamón
+          </Link>
+
           <a
             href={buildWhatsAppUrl(
               `Hola, quiero información de la ${BOX50_PRODUCT.name} por ${formatEurShort(CATALOG_PRICES.box50Price)}`,

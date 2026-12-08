@@ -19,6 +19,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.95,
   };
 
+  const panDeJamonEntry: MetadataRoute.Sitemap[number] = {
+    url: `${SITE_CONFIG.siteUrl}/pan-de-jamon`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.95,
+  };
+
   const seoEntries: MetadataRoute.Sitemap = SEO_PAGES.map((page) => ({
     url: `${SITE_CONFIG.siteUrl}${page.path}`,
     lastModified: new Date(page.updatedAt),
@@ -26,5 +33,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.category === "zonas" ? 0.8 : 0.9,
   }));
 
-  return [homeEntry, quesosEntry, ...seoEntries];
+  return [homeEntry, quesosEntry, panDeJamonEntry, ...seoEntries];
 }

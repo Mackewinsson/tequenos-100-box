@@ -29,6 +29,7 @@ interface CheckoutModalProps {
 const PRODUCT_OPTIONS: CheckoutProduct[] = [
   CHECKOUT_PRODUCTS.box50,
   CHECKOUT_PRODUCTS.box100,
+  CHECKOUT_PRODUCTS.panDeJamon,
   CHECKOUT_PRODUCTS.queso1kg,
   CHECKOUT_PRODUCTS.queso500g,
 ];
@@ -38,10 +39,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   onClose,
   product,
 }) => {
-  const [overrideProduct, setOverrideProduct] = useState<CheckoutProduct | null>(
-    null,
-  );
-  const selectedProduct = overrideProduct ?? product ?? CHECKOUT_PRODUCTS.box50;
+  const [customQuantities, setCustomQuantities] = useState<Record<
+    string,
+    number
+  > | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -65,11 +66,58 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     };
   }, [isOpen]);
 
+  const initialProduct = product ?? CHECKOUT_PRODUCTS.box50;
+  const quantities = customQuantities ?? { [initialProduct.id]: 1 };
+
+  const cartItems = PRODUCT_OPTIONS.filter(
+    (option) => (quantities[option.id] ?? 0) > 0,
+  ).map((option) => ({
+    product: option,
+    qty: quantities[option.id] ?? 0,
+  }));
+
+  const totalPrice = cartItems.reduce(
+    (sum, item) => sum + item.product.price * item.qty,
+    0,
+  );
+
+  const summaryName =
+    cartItems.length === 0
+      ? initialProduct.name
+      : cartItems.length === 1 && cartItems[0].qty === 1
+        ? cartItems[0].product.name
+        : cartItems.map((i) => `${i.qty}x ${i.product.name}`).join(" + ");
+
+  const summaryDescription =
+    cartItems.length === 0
+      ? initialProduct.description
+      : cartItems.length === 1 && cartItems[0].qty === 1
+        ? cartItems[0].product.description
+        : cartItems
+            .map(
+              (i) =>
+                `${i.qty}x ${i.product.name} (${formatEur(i.product.price * i.qty)})`,
+            )
+            .join(" · ");
+
+  const updateQuantity = (productId: string, delta: number) => {
+    setCustomQuantities((prev) => {
+      const base = prev ?? { [initialProduct.id]: 1 };
+      const nextQty = Math.max(0, (base[productId] ?? 0) + delta);
+      if (nextQty === 0) {
+        const rest = { ...base };
+        delete rest[productId];
+        return rest;
+      }
+      return { ...base, [productId]: nextQty };
+    });
+  };
+
   const handleClose = () => {
     setIsRegistered(false);
     setAlreadyJoined(false);
     setErrorMessage("");
-    setOverrideProduct(null);
+    setCustomQuantities(null);
     onClose();
   };
 
@@ -79,6 +127,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     e.preventDefault();
     setErrorMessage("");
 
+    if (cartItems.length === 0) {
+      setErrorMessage("Por favor, selecciona al menos un producto.");
+      return;
+    }
     if (!name.trim()) {
       setErrorMessage("Por favor, introduce tu nombre.");
       return;
@@ -101,9 +153,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           email,
           phone,
           city,
-          product: selectedProduct.name,
-          description: selectedProduct.description,
-          price: selectedProduct.price,
+          product: summaryName,
+          description: summaryDescription,
+          price: totalPrice,
           notes,
         }),
       });
@@ -130,7 +182,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   };
 
   const handleWhatsAppConfirm = () => {
-    const text = `¡Hola! Acabo de registrar el pedido #${orderNumber} (${selectedProduct.name} - ${formatEurShort(selectedProduct.price)}) para entrega el sábado en Málaga capital${city ? ` (${city})` : ""}.`;
+    const text = `¡Hola! Acabo de registrar el pedido #${orderNumber} (${summaryName} - ${formatEurShort(totalPrice)}) para entrega el sábado en Málaga capital${city ? ` (${city})` : ""}.`;
     window.open(buildWhatsAppUrl(text), "_blank");
   };
 
@@ -195,22 +247,22 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     Total
                   </span>
                   <span className="text-sm font-black text-white font-mono">
-                    {formatEur(selectedProduct.price)}
+                    {formatEur(totalPrice)}
                   </span>
                 </div>
               </div>
 
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between gap-2 text-white/80">
-                  <span className="text-white/40">Producto:</span>
+                  <span className="text-white/40">Productos:</span>
                   <span className="font-semibold text-white text-right">
-                    {selectedProduct.name}
+                    {summaryName}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2 text-white/80">
                   <span className="text-white/40">Detalle:</span>
                   <span className="font-semibold text-white text-right">
-                    {selectedProduct.description}
+                    {summaryDescription}
                   </span>
                 </div>
                 <div className="flex justify-between gap-2 text-white/80">
@@ -263,7 +315,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 Registrar Pedido · Málaga Capital
               </span>
               <h3 className="text-xl sm:text-2xl font-black font-display text-white">
-                {selectedProduct.name}
+                {summaryName}
               </h3>
               <p className="text-xs text-white/60 mt-0.5 flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[#FFB703] shrink-0" />
@@ -278,49 +330,95 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
             )}
 
-            {/* Quick Product Switcher */}
-            <div className="grid grid-cols-2 gap-2 mb-3">
-              {PRODUCT_OPTIONS.map((option) => {
-                const active = option.id === selectedProduct.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => setOverrideProduct(option)}
-                    className={`text-left px-3 py-2 rounded-xl border text-xs transition-colors cursor-pointer ${
-                      active
-                        ? "bg-[#FFB703]/15 border-[#FFB703] text-white"
-                        : "bg-[#080B10] border-white/10 text-white/60 hover:border-white/25"
-                    }`}
-                  >
-                    <div className="font-bold truncate">{option.name}</div>
-                    <div className="text-[11px] font-mono text-[#FFB703]">
-                      {formatEur(option.price)}
+            {/* Multi-Product Cart Selector */}
+            <div className="mb-3">
+              <div className="flex items-center justify-between text-[11px] text-white/60 mb-1.5">
+                <span className="font-semibold">Elige uno o varios productos:</span>
+                <span>{cartItems.reduce((s, i) => s + i.qty, 0)} uds</span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {PRODUCT_OPTIONS.map((option) => {
+                  const qty = quantities[option.id] ?? 0;
+                  const active = qty > 0;
+                  return (
+                    <div
+                      key={option.id}
+                      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs transition-colors ${
+                        active
+                          ? "bg-[#FFB703]/15 border-[#FFB703] text-white"
+                          : "bg-[#080B10] border-white/10 text-white/65 hover:border-white/25"
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateQuantity(option.id, active ? -qty : 1)
+                        }
+                        className="min-w-0 flex-1 text-left cursor-pointer"
+                      >
+                        <div className="font-bold truncate">{option.name}</div>
+                        <div className="text-[11px] font-mono text-[#FFB703]">
+                          {formatEur(option.price)}
+                        </div>
+                      </button>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {active ? (
+                          <>
+                            <button
+                              type="button"
+                              aria-label={`Quitar uno de ${option.name}`}
+                              onClick={() => updateQuantity(option.id, -1)}
+                              className="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer"
+                            >
+                              -
+                            </button>
+                            <span className="w-4 text-center font-mono font-bold text-white">
+                              {qty}
+                            </span>
+                            <button
+                              type="button"
+                              aria-label={`Añadir uno más de ${option.name}`}
+                              onClick={() => updateQuantity(option.id, 1)}
+                              className="w-6 h-6 rounded-lg bg-[#FFB703] hover:bg-[#FB8500] text-black font-bold flex items-center justify-center cursor-pointer"
+                            >
+                              +
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            aria-label={`Añadir ${option.name}`}
+                            onClick={() => updateQuantity(option.id, 1)}
+                            className="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold cursor-pointer"
+                          >
+                            + Añadir
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  </button>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
 
             <div className="p-4 rounded-2xl bg-[#080B10] border border-[#FFB703]/30 mb-4 shadow-sm">
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  {selectedProduct.badge && (
-                    <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#FFB703]/10 text-[#FFB703] text-[10px] font-bold uppercase tracking-wider mb-1">
-                      <CheckCircle2 className="w-3 h-3 text-[#FFB703]" />
-                      {selectedProduct.badge}
-                    </div>
-                  )}
+                <div className="min-w-0">
+                  <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#FFB703]/10 text-[#FFB703] text-[10px] font-bold uppercase tracking-wider mb-1">
+                    <CheckCircle2 className="w-3 h-3 text-[#FFB703]" />
+                    {cartItems.length > 1 ? "Pedido combinado" : (cartItems[0]?.product.badge ?? "Selecciona producto")}
+                  </div>
                   <h4 className="font-extrabold text-sm sm:text-base text-white font-display">
-                    {selectedProduct.name}
+                    {summaryName}
                   </h4>
                   <p className="text-[11px] text-white/60 mt-0.5">
-                    {selectedProduct.description}
+                    {summaryDescription}
                   </p>
                 </div>
                 <div className="text-right shrink-0">
                   <div className="font-display font-black text-xl text-[#FFB703]">
-                    {formatEur(selectedProduct.price)}
+                    {formatEur(totalPrice)}
                   </div>
                   <span className="text-[10px] text-emerald-400 font-semibold block">
                     Sábados · Málaga
@@ -403,10 +501,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
 
             <div className="bg-[#080B10] p-3.5 rounded-2xl border border-white/5 mb-4 text-xs space-y-1 shadow-inner">
-              <div className="flex justify-between text-white/60">
-                <span>Producto:</span>
-                <span className="font-semibold text-white">
-                  {selectedProduct.name}
+              <div className="flex justify-between gap-2 text-white/60">
+                <span>Productos:</span>
+                <span className="font-semibold text-white text-right">
+                  {summaryName}
                 </span>
               </div>
               <div className="flex justify-between text-white/60">
@@ -418,14 +516,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <div className="flex justify-between text-sm font-bold text-white pt-1.5 border-t border-white/5">
                 <span>Total:</span>
                 <span className="text-[#FFB703] font-display text-lg font-black">
-                  {formatEur(selectedProduct.price)}
+                  {formatEur(totalPrice)}
                 </span>
               </div>
             </div>
 
             <button
               type="submit"
-              disabled={isLoading}
+              disabled={isLoading || cartItems.length === 0}
               className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#FFB703] to-[#FB8500] hover:from-[#FB8500] hover:to-[#FFB703] text-black font-extrabold text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_10px_25px_rgba(255,183,3,0.3)] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50 mb-2.5"
             >
               {isLoading ? (
@@ -436,7 +534,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               ) : (
                 <>
                   <span>
-                    Registrar Pedido - {formatEurShort(selectedProduct.price)}
+                    Registrar Pedido - {formatEurShort(totalPrice)}
                   </span>
                   <ArrowRight className="w-4 h-4" />
                 </>

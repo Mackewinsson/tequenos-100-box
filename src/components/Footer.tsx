@@ -10,6 +10,8 @@ import {
 } from "@/config/catalog.config";
 
 const SEO_FOOTER_LINKS = [
+  { label: "Pan de Jamón artesanal Málaga", href: "/pan-de-jamon" },
+  { label: "Queso Llanero fresco Málaga", href: "/quesos" },
   { label: "Tequeños al por mayor Málaga", href: "/precios/tequenos-al-por-mayor-malaga" },
   { label: "Quesos venezolanos en Málaga", href: "/quesos/queso-llanero-guayanes-mano-malaga" },
   { label: "Tequeños para eventos y bodas", href: "/eventos/tequenos-para-eventos-malaga" },

@@ -74,6 +74,12 @@ export function QuesosLandingClient() {
             >
               Ver Tequeños
             </Link>
+            <Link
+              href="/pan-de-jamon"
+              className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-[#FFB703] bg-white/[0.04] border border-white/10 transition-colors"
+            >
+              Pan de Jamón
+            </Link>
             <a
               href={buildWhatsAppUrl(
                 `Hola, quiero pedir ${QUESO_LLANERO.name} para entrega el sábado en Málaga capital`,
