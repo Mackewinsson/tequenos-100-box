@@ -20,7 +20,7 @@ export async function GET() {
     `- ${BOX50_PRODUCT.name}: ${formatEur(CATALOG_PRICES.box50Price)} (${formatEur(BOX50_UNIT_PRICE)}/ud, antes ${formatEur(CATALOG_PRICES.box50CompareAt)}, incluye salsa tártara artesana).`,
     `- Caja Gran Formato (${CATALOG_PRICES.box100Units} unidades crudas): ${formatEur(CATALOG_PRICES.box100Price)} (${formatEur(BOX100_UNIT_PRICE)}/ud).`,
     `- Queso Llanero Duro: ${formatEur(CATALOG_PRICES.cheeses[0].pricePerKg, 0)}/kg · 500 g a ${formatEur(CATALOG_PRICES.cheeses[0].price500g ?? 0)}.`,
-    `- ${PAN_DE_JAMON_PRODUCT.name}: ${formatEur(PAN_DE_JAMON_PRODUCT.price, 0)} (~1 kg, jamón ahumado, tocineta, pasas y aceitunas).`,
+    `- ${PAN_DE_JAMON_PRODUCT.name}: ${formatEur(PAN_DE_JAMON_PRODUCT.price, 0)} (${PAN_DE_JAMON_PRODUCT.lengthCm} cm, ~1 kg, jamón ahumado, tocineta, pasas y aceitunas).`,
     "",
     "## Tarifas Hostelería (no destaque público)",
     `- Caja HORECA Hostelería (${CATALOG_PRICES.horecaBox100Units} unidades crudas): ${formatEur(CATALOG_PRICES.horecaBox100Price)} (${formatEur(HORECA_BOX100_UNIT_PRICE)}/ud).`,

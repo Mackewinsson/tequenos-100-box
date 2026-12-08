@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -165,6 +166,27 @@ export function QuesosLandingClient() {
             <div className="flex items-center justify-center gap-2 bg-[#10151E] px-3 py-3 rounded-xl border border-white/10">
               <Clock className="w-4 h-4 text-[#FFB703] shrink-0" />
               <span>Solo sábados</span>
+            </div>
+          </div>
+
+          {/* Product Photo Showcase */}
+          <div className="mt-10 max-w-3xl mx-auto relative aspect-[16/9] rounded-3xl overflow-hidden border border-white/10 shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
+            <Image
+              src="/images/queso-llanero.jpg"
+              alt="Queso llanero blanco prensado artesanal cortado sobre pizarra"
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white">
+              <span className="bg-[#080B10]/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 font-semibold">
+                Queso Llanero Duro · Envasado al vacío (1 kg y 500 g)
+              </span>
+              <span className="hidden sm:inline-flex bg-[#FFB703] text-black px-3 py-1.5 rounded-xl font-extrabold">
+                Desde {formatEur(QUESO_LLANERO.price500g ?? 8.5)}
+              </span>
             </div>
           </div>
         </div>

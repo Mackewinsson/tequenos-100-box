@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -30,8 +31,8 @@ import { Footer } from "@/components/Footer";
 
 const PAN_FAQS = [
   {
-    q: "¿Cuánto pesa y para cuántas personas rinde el Pan de Jamón?",
-    a: "Cada pan de jamón pesa aproximadamente 1 kg (unos 40–42 cm de largo) y rinde de 8 a 10 raciones generosas como entrante o acompañamiento en reuniones y cenas.",
+    q: "¿Cuánto mide, pesa y para cuántas personas rinde el Pan de Jamón?",
+    a: `Cada pan de jamón mide ${PAN_DE_JAMON_PRODUCT.lengthCm} cm de largo, pesa aproximadamente 1 kg y rinde de 8 a 10 raciones generosas como entrante o acompañamiento en reuniones y cenas.`,
   },
   {
     q: "¿Qué ingredientes lleva el relleno?",
@@ -146,7 +147,7 @@ export function PanDeJamonLandingClient() {
           <p className="text-sm sm:text-lg text-white/70 max-w-2xl mx-auto leading-relaxed mb-8">
             Receta tradicional venezolana recién horneada en nuestro obrador:
             masa suave y esponjosa con relleno abundante de jamón ahumado,
-            tocineta, pasas y aceitunas rellenas. Pieza de ~1 kg por{" "}
+            tocineta, pasas y aceitunas rellenas. Pieza de {PAN_DE_JAMON_PRODUCT.lengthCm} cm (~1 kg) por{" "}
             <strong className="text-[#FFB703]">
               {formatEur(PAN_DE_JAMON_PRODUCT.price, 0)}
             </strong>
@@ -183,7 +184,7 @@ export function PanDeJamonLandingClient() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto text-xs text-white/80">
             <div className="flex items-center justify-center gap-2 bg-[#10151E] px-3 py-3 rounded-xl border border-white/10">
               <UtensilsCrossed className="w-4 h-4 text-[#FFB703] shrink-0" />
-              <span>Pieza artesanal ~1 kg</span>
+              <span>Pieza de {PAN_DE_JAMON_PRODUCT.lengthCm} cm (~1 kg)</span>
             </div>
             <div className="flex items-center justify-center gap-2 bg-[#10151E] px-3 py-3 rounded-xl border border-white/10">
               <Flame className="w-4 h-4 text-[#FFB703] shrink-0" />
@@ -198,6 +199,27 @@ export function PanDeJamonLandingClient() {
               <span>Entregas los sábados</span>
             </div>
           </div>
+
+          {/* Product Photo Showcase */}
+          <div className="mt-10 max-w-3xl mx-auto relative aspect-[4/3] sm:aspect-[16/10] rounded-3xl overflow-hidden border border-white/10 shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
+            <Image
+              src="/images/pan-de-jamon.jpg"
+              alt="Pan de jamón venezolano artesanal recién horneado con jamón ahumado, tocineta, pasas y aceitunas"
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+              priority
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white">
+              <span className="bg-[#080B10]/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 font-semibold">
+                {PAN_DE_JAMON_PRODUCT.name} · {PAN_DE_JAMON_PRODUCT.lengthCm} cm (~1 kg · 8–10 raciones)
+              </span>
+              <span className="hidden sm:inline-flex bg-[#FFB703] text-black px-3 py-1.5 rounded-xl font-extrabold">
+                {formatEurShort(PAN_DE_JAMON_PRODUCT.price)}
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -208,7 +230,7 @@ export function PanDeJamonLandingClient() {
             {/* Pan de Jamón — Primary */}
             <div className="rounded-3xl bg-gradient-to-b from-[#18202D] via-[#121722] to-[#0E131B] border-2 border-[#FFB703] p-6 sm:p-7 flex flex-col shadow-[0_20px_60px_rgba(255,183,3,0.16)]">
               <span className="text-xs uppercase tracking-wider font-bold text-[#FFB703] mb-2">
-                Receta Tradicional · ~1 kg
+                Receta Tradicional · {PAN_DE_JAMON_PRODUCT.lengthCm} cm (~1 kg)
               </span>
               <h2 className="text-2xl font-black font-display text-white mb-2">
                 {PAN_DE_JAMON_PRODUCT.name}

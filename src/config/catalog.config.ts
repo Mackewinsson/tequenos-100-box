@@ -66,6 +66,7 @@ export const CATALOG_PRICES = {
 
   panDeJamonPrice: 22,
   panDeJamonWeightGrams: 1000,
+  panDeJamonLengthCm: 44,
 
   cheeses: [
     {
@@ -150,9 +151,10 @@ export const BOX100_PRODUCT = {
 export const PAN_DE_JAMON_PRODUCT = {
   name: "Pan de Jamón Artesanal",
   description:
-    "Pan de jamón venezolano tradicional (~1 kg) con jamón ahumado, tocineta, pasas y aceitunas rellenas",
+    "Pan de jamón venezolano tradicional (44 cm, ~1 kg) con jamón ahumado, tocineta, pasas y aceitunas rellenas",
   price: CATALOG_PRICES.panDeJamonPrice,
   weightGrams: CATALOG_PRICES.panDeJamonWeightGrams,
+  lengthCm: CATALOG_PRICES.panDeJamonLengthCm,
 } as const;
 
 export const CHECKOUT_PRODUCTS = {

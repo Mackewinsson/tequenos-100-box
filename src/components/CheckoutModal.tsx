@@ -66,7 +66,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     };
   }, [isOpen]);
 
-  const initialProduct = product ?? CHECKOUT_PRODUCTS.box50;
+  const initialProduct =
+    product && typeof product === "object" && "id" in product && product.id
+      ? product
+      : CHECKOUT_PRODUCTS.box50;
   const quantities = customQuantities ?? { [initialProduct.id]: 1 };
 
   const cartItems = PRODUCT_OPTIONS.filter(

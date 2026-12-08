@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: `${SITE_CONFIG.siteUrl}/quesos`,
   },
+  openGraph: {
+    images: ["/images/queso-llanero.jpg"],
+  },
 };
 
 export default function QuesosPage() {

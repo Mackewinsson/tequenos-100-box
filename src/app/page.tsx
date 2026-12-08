@@ -23,10 +23,12 @@ export default function Home() {
     CHECKOUT_PRODUCTS.box50,
   );
 
-  const handleOpenCheckout = (
-    product: CheckoutProduct = CHECKOUT_PRODUCTS.box50,
-  ) => {
-    setSelectedProduct(product);
+  const handleOpenCheckout = (product?: CheckoutProduct) => {
+    const validProduct =
+      product && typeof product === "object" && "id" in product && product.id
+        ? product
+        : CHECKOUT_PRODUCTS.box50;
+    setSelectedProduct(validProduct);
     setIsCheckoutOpen(true);
   };
 
