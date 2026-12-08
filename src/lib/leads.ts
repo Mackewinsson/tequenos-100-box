@@ -2,6 +2,26 @@ import { randomBytes } from "node:crypto";
 import { BOX50_PRODUCT, CATALOG_PRICES } from "@/config/catalog.config";
 import { sql } from "@/lib/db";
 
+export const LEAD_STATUSES = [
+  "waitlist_pending",
+  "confirmed",
+  "preparing",
+  "shipped",
+  "delivered",
+  "cancelled",
+] as const;
+
+export type LeadStatus = (typeof LEAD_STATUSES)[number];
+
+export const LEAD_STATUS_LABELS: Record<LeadStatus, string> = {
+  waitlist_pending: "En cola",
+  confirmed: "Confirmado",
+  preparing: "En obrador",
+  shipped: "En reparto",
+  delivered: "Entregado",
+  cancelled: "Cancelado",
+};
+
 export type LeadInput = {
   name: string;
   email: string;
@@ -15,9 +35,10 @@ export type LeadInput = {
 
 export type LeadRecord = LeadInput & {
   id: string;
-  status: string;
+  status: LeadStatus | string;
   waitlistPosition: number;
   createdAt: string;
+  updatedAt: string;
 };
 
 type LeadRow = {
@@ -33,6 +54,7 @@ type LeadRow = {
   status: string;
   waitlist_position: number;
   created_at: Date | string;
+  updated_at?: Date | string;
 };
 
 const PRODUCT_DEFAULT = BOX50_PRODUCT.name;
@@ -41,6 +63,11 @@ const PRICE_DEFAULT = CATALOG_PRICES.box50Price;
 
 function createLeadId(): string {
   return `lead_${Date.now().toString(36)}${randomBytes(2).toString("hex")}`;
+}
+
+function toIsoString(value: Date | string | undefined): string {
+  if (!value) return new Date().toISOString();
+  return typeof value === "string" ? value : value.toISOString();
 }
 
 function mapLead(row: LeadRow): LeadRecord {
@@ -56,10 +83,8 @@ function mapLead(row: LeadRow): LeadRecord {
     notes: row.notes,
     status: row.status,
     waitlistPosition: row.waitlist_position,
-    createdAt:
-      typeof row.created_at === "string"
-        ? row.created_at
-        : row.created_at.toISOString(),
+    createdAt: toIsoString(row.created_at),
+    updatedAt: toIsoString(row.updated_at ?? row.created_at),
   };
 }
 
@@ -135,4 +160,64 @@ export async function getWaitlistStats(): Promise<{
     totalLeads: Number(rows[0]?.total ?? 0),
     latestPosition: Number(rows[0]?.latest ?? 0),
   };
+}
+
+export function isValidLeadStatus(value: string): value is LeadStatus {
+  return (LEAD_STATUSES as readonly string[]).includes(value);
+}
+
+export async function listLeads(status?: string): Promise<LeadRecord[]> {
+  if (status && status !== "all") {
+    const rows = await sql<LeadRow>(
+      `select *
+       from leads
+       where status = $1
+       order by created_at desc`,
+      [status],
+    );
+    return rows.map(mapLead);
+  }
+
+  const rows = await sql<LeadRow>(
+    `select *
+     from leads
+     order by created_at desc`,
+  );
+  return rows.map(mapLead);
+}
+
+export async function updateLead(
+  id: string,
+  updates: { status?: LeadStatus; notes?: string },
+): Promise<LeadRecord | null> {
+  const fields: string[] = ["updated_at = now()"];
+  const params: unknown[] = [];
+
+  if (updates.status !== undefined) {
+    params.push(updates.status);
+    fields.push(`status = $${params.length}`);
+  }
+  if (updates.notes !== undefined) {
+    params.push(updates.notes);
+    fields.push(`notes = $${params.length}`);
+  }
+
+  params.push(id);
+  const rows = await sql<LeadRow>(
+    `update leads
+     set ${fields.join(", ")}
+     where id = $${params.length}
+     returning *`,
+    params,
+  );
+
+  return rows[0] ? mapLead(rows[0]) : null;
+}
+
+export async function deleteLead(id: string): Promise<boolean> {
+  const rows = await sql<{ id: string }>(
+    `delete from leads where id = $1 returning id`,
+    [id],
+  );
+  return rows.length > 0;
 }
