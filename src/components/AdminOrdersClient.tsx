@@ -23,7 +23,7 @@ import {
   LEAD_STATUS_LABELS,
   type LeadRecord,
   type LeadStatus,
-} from "@/lib/leads";
+} from "@/lib/lead-types";
 
 interface AdminOrdersClientProps {
   initialLeads: LeadRecord[];
