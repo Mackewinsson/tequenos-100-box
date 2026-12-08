@@ -12,21 +12,24 @@ function getResendClient(): Resend | null {
   return new Resend(resendApiKey);
 }
 
-function waitlistConfirmationHtml(lead: LeadRecord): string {
+function orderConfirmationHtml(lead: LeadRecord): string {
   return `
     <div style="font-family: Arial, sans-serif; color: #0A0E14; line-height: 1.5;">
-      <h1 style="font-size: 22px; margin-bottom: 8px;">Tu plaza prioritaria está reservada</h1>
+      <h1 style="font-size: 22px; margin-bottom: 8px;">¡Tu pedido ha quedado registrado!</h1>
       <p>Hola ${escapeHtml(lead.name)},</p>
       <p>
-        El lote semanal de <strong>${escapeHtml(lead.product)}</strong> está agotado.
-        Te hemos añadido a la lista de espera con posición
-        <strong>#${lead.waitlistPosition}</strong>.
+        Hemos recibido tu solicitud de pedido <strong>#${lead.waitlistPosition}</strong>:
       </p>
+      <ul>
+        <li><strong>Producto:</strong> ${escapeHtml(lead.product)}</li>
+        ${lead.description ? `<li><strong>Detalle:</strong> ${escapeHtml(lead.description)}</li>` : ""}
+        <li><strong>Importe:</strong> ${lead.price.toFixed(2).replace(".", ",")} €</li>
+        <li><strong>Zona / Dirección:</strong> ${escapeHtml(lead.city || "Málaga capital")}</li>
+      </ul>
       <p>
-        Precio congelado: <strong>${lead.price.toFixed(2).replace(".", ",")} €</strong>.
-        Compensación por la espera: 1 tarro de salsa tártara artesana gratis.
+        <strong>Entrega exclusiva en Málaga capital los sábados.</strong>
+        Te escribiremos por WhatsApp o email para confirmar tu franja horaria de reparto para el próximo sábado.
       </p>
-      <p>Te avisaremos el próximo lunes a las 10:00 cuando abra la nueva hornada.</p>
       <p style="color: #64748b; font-size: 13px;">— Equipo ${SITE_CONFIG.brandName}</p>
     </div>
   `;
@@ -35,14 +38,16 @@ function waitlistConfirmationHtml(lead: LeadRecord): string {
 function ownerNotifyHtml(lead: LeadRecord): string {
   return `
     <div style="font-family: Arial, sans-serif; color: #0A0E14; line-height: 1.5;">
-      <h1 style="font-size: 20px;">Nuevo lead en lista de espera</h1>
+      <h1 style="font-size: 20px;">Nuevo pedido registrado (#${lead.waitlistPosition})</h1>
       <ul>
-        <li><strong>Posición:</strong> #${lead.waitlistPosition}</li>
+        <li><strong>Pedido:</strong> #${lead.waitlistPosition}</li>
         <li><strong>Nombre:</strong> ${escapeHtml(lead.name)}</li>
         <li><strong>Email:</strong> ${escapeHtml(lead.email || "—")}</li>
         <li><strong>Teléfono:</strong> ${escapeHtml(lead.phone || "—")}</li>
-        <li><strong>Ciudad:</strong> ${escapeHtml(lead.city || "—")}</li>
+        <li><strong>Zona / Dirección (Málaga capital):</strong> ${escapeHtml(lead.city || "—")}</li>
         <li><strong>Producto:</strong> ${escapeHtml(lead.product)}</li>
+        <li><strong>Importe:</strong> ${lead.price.toFixed(2).replace(".", ",")} €</li>
+        ${lead.notes ? `<li><strong>Notas:</strong> ${escapeHtml(lead.notes)}</li>` : ""}
       </ul>
     </div>
   `;
@@ -82,8 +87,8 @@ export async function sendWaitlistEmails(lead: LeadRecord): Promise<{
       {
         from: fromAddress,
         to: lead.email,
-        subject: `${SITE_CONFIG.brandName} · Plaza #${lead.waitlistPosition} reservada`,
-        html: waitlistConfirmationHtml(lead),
+        subject: `${SITE_CONFIG.brandName} · Pedido #${lead.waitlistPosition} registrado`,
+        html: orderConfirmationHtml(lead),
       },
       { idempotencyKey: `waitlist-confirm/${lead.id}` },
     );
@@ -100,7 +105,7 @@ export async function sendWaitlistEmails(lead: LeadRecord): Promise<{
       {
         from: fromAddress,
         to: notifyAddress,
-        subject: `Nuevo lead waitlist #${lead.waitlistPosition} · ${lead.name}`,
+        subject: `Nuevo pedido #${lead.waitlistPosition} · ${lead.name} (${lead.product})`,
         html: ownerNotifyHtml(lead),
       },
       { idempotencyKey: `waitlist-notify/${lead.id}` },

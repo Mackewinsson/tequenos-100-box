@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Sparkles, ShoppingBag, MessageCircle } from "lucide-react";
 import {
   BOX50_PRODUCT,
@@ -21,7 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
       <div className="bg-gradient-to-r from-[#FFB703] via-[#FB8500] to-[#E63946] text-black font-semibold text-xs py-1.5 px-4 text-center">
         <span className="inline-flex items-center gap-1.5 font-bold tracking-tight">
           <Sparkles className="w-3.5 h-3.5 fill-black shrink-0" />
-          Envíos refrigerados 24/48h en {SITE_CONFIG.region} • <strong>{BOX50_PRODUCT.name} por {formatEurShort(CATALOG_PRICES.box50Price)}</strong>
+          {SITE_CONFIG.deliverySchedule} • <strong>{BOX50_PRODUCT.name} por {formatEurShort(CATALOG_PRICES.box50Price)}</strong>
         </span>
       </div>
 
@@ -55,6 +56,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
 
         {/* Action CTAs */}
         <div className="flex items-center gap-2.5">
+          <Link
+            href="/quesos"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-[#FFB703] bg-white/[0.04] border border-white/10 transition-colors whitespace-nowrap"
+          >
+            Queso Llanero
+          </Link>
+
           <a
             href={buildWhatsAppUrl(
               `Hola, quiero información de la ${BOX50_PRODUCT.name} por ${formatEurShort(CATALOG_PRICES.box50Price)}`,

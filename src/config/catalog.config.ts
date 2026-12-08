@@ -3,7 +3,11 @@ const rawSiteUrl = (
 ).trim();
 
 const siteUrl = rawSiteUrl.replace(/\/+$/, "") || "https://tequenosmalaga.com";
-const whatsappNumber = (process.env.WHATSAPP_NUMBER ?? "").trim();
+const whatsappNumber = (
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ??
+  process.env.WHATSAPP_NUMBER ??
+  "34654990421"
+).trim();
 const leadWebhookUrl = (process.env.LEAD_WEBHOOK_URL ?? "").trim();
 
 export const SITE_CONFIG = {
@@ -15,8 +19,17 @@ export const SITE_CONFIG = {
   email: "pedidos@tequenosmalaga.com",
   whatsappNumber,
   leadWebhookUrl,
-  region: "Málaga y Costa del Sol",
+  region: "Málaga capital",
+  deliverySchedule: "Entregas los sábados en Málaga capital",
 } as const;
+
+export type CheckoutProduct = {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  badge?: string;
+};
 
 export interface CheeseCatalogItem {
   id: string;
@@ -130,6 +143,37 @@ export const BOX100_PRODUCT = {
   units: CATALOG_PRICES.box100Units,
   unitPrice: BOX100_UNIT_PRICE,
 } as const;
+
+export const CHECKOUT_PRODUCTS = {
+  box50: {
+    id: "box-50",
+    name: BOX50_PRODUCT.name,
+    description: `${BOX50_PRODUCT.description} (1,25 kg) • Queso llanero + salsa tártara`,
+    price: BOX50_PRODUCT.price,
+    badge: "Tequeños · Más pedida",
+  },
+  box100: {
+    id: "box-100",
+    name: BOX100_PRODUCT.name,
+    description: `${BOX100_PRODUCT.description} (2,5 kg) • Queso llanero + salsa tártara`,
+    price: BOX100_PRODUCT.price,
+    badge: "Tequeños · Formato fiesta",
+  },
+  queso1kg: {
+    id: "queso-llanero-1kg",
+    name: `${QUESO_LLANERO.name} (1 kg)`,
+    description: "1 kg de queso blanco prensado fresco envasado al vacío",
+    price: QUESO_LLANERO.pricePerKg,
+    badge: "Queso fresco · 1 kg",
+  },
+  queso500g: {
+    id: "queso-llanero-500g",
+    name: `${QUESO_LLANERO.name} (500 g)`,
+    description: "500 g de queso blanco prensado fresco envasado al vacío",
+    price: QUESO_LLANERO.price500g ?? 8.5,
+    badge: "Queso fresco · 500 g",
+  },
+} satisfies Record<string, CheckoutProduct>;
 
 export function formatEur(amount: number, decimals = 2): string {
   return `${amount.toFixed(decimals).replace(".", ",")} €`;

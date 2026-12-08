@@ -12,11 +12,21 @@ import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { CheckoutModal } from "@/components/CheckoutModal";
 import { HomeJsonLd } from "@/components/aeo/JsonLd";
+import {
+  CHECKOUT_PRODUCTS,
+  type CheckoutProduct,
+} from "@/config/catalog.config";
 
 export default function Home() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<CheckoutProduct>(
+    CHECKOUT_PRODUCTS.box50,
+  );
 
-  const handleOpenCheckout = () => {
+  const handleOpenCheckout = (
+    product: CheckoutProduct = CHECKOUT_PRODUCTS.box50,
+  ) => {
+    setSelectedProduct(product);
     setIsCheckoutOpen(true);
   };
 
@@ -54,10 +64,11 @@ export default function Home() {
       {/* Persistent Bottom Bar for Mobile Viewports */}
       <StickyMobileBar onOpenCheckout={handleOpenCheckout} />
 
-      {/* Checkout & Demand Validation Modal */}
+      {/* Checkout & Order Registration Modal */}
       <CheckoutModal
         isOpen={isCheckoutOpen}
         onClose={handleCloseCheckout}
+        product={selectedProduct}
       />
     </main>
   );

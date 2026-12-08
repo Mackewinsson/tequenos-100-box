@@ -77,14 +77,14 @@ export async function POST(request: Request) {
       leadId: lead.id,
       waitlistPosition: lead.waitlistPosition,
       alreadyJoined,
-      batchStatus: "sold_out",
+      batchStatus: "registered",
       email: {
         confirmationSent: emailResult.confirmationSent,
         ownerNotified: emailResult.ownerNotified,
       },
       message: alreadyJoined
-        ? "Ya estabas en la lista de espera. Hemos recuperado tu plaza prioritaria."
-        : "Lote semanal agotado. Añadido con prioridad a la lista de espera de la próxima semana.",
+        ? "Ya teníamos un pedido tuyo registrado. Lo hemos recuperado con tu mismo número."
+        : "Pedido registrado. Entregamos los sábados en Málaga capital; te confirmaremos tu franja por WhatsApp.",
     });
   } catch (error) {
     console.error("Error in /api/leads:", error);

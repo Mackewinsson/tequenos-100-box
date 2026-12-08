@@ -12,6 +12,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 1,
   };
 
+  const quesosEntry: MetadataRoute.Sitemap[number] = {
+    url: `${SITE_CONFIG.siteUrl}/quesos`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.95,
+  };
+
   const seoEntries: MetadataRoute.Sitemap = SEO_PAGES.map((page) => ({
     url: `${SITE_CONFIG.siteUrl}${page.path}`,
     lastModified: new Date(page.updatedAt),
@@ -19,5 +26,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.category === "zonas" ? 0.8 : 0.9,
   }));
 
-  return [homeEntry, ...seoEntries];
+  return [homeEntry, quesosEntry, ...seoEntries];
 }

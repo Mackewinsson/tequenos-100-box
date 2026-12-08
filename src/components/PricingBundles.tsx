@@ -8,7 +8,6 @@ import {
   Truck,
   Gift,
   ShieldCheck,
-  MessageCircle,
 } from "lucide-react";
 import {
   BOX50_PRODUCT,
@@ -16,29 +15,21 @@ import {
   BOX100_PRODUCT,
   BOX100_UNIT_PRICE,
   CATALOG_PRICES,
+  CHECKOUT_PRODUCTS,
+  type CheckoutProduct,
   QUESO_LLANERO,
   SITE_CONFIG,
-  buildWhatsAppUrl,
   formatEur,
   formatEurShort,
 } from "@/config/catalog.config";
 
 interface PricingBundlesProps {
-  onOpenCheckout: () => void;
+  onOpenCheckout: (product?: CheckoutProduct) => void;
 }
 
 export const PricingBundles: React.FC<PricingBundlesProps> = ({
   onOpenCheckout,
 }) => {
-  const queso1kgWhatsApp = buildWhatsAppUrl(
-    `Hola, quiero pedir 1 kg de ${QUESO_LLANERO.name} a ${formatEurShort(QUESO_LLANERO.pricePerKg)}/kg`,
-  );
-  const queso500WhatsApp = buildWhatsAppUrl(
-    `Hola, quiero pedir 500 g de ${QUESO_LLANERO.name} a ${formatEurShort(QUESO_LLANERO.price500g ?? 0)}`,
-  );
-  const box100WhatsApp = buildWhatsAppUrl(
-    `Hola, quiero pedir la ${BOX100_PRODUCT.name} por ${formatEurShort(CATALOG_PRICES.box100Price)}`,
-  );
 
   return (
     <section
@@ -56,7 +47,7 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
           </h2>
           <p className="text-xs sm:text-base text-white/60">
             Estructura clara al público: cajas de tequeños de queso y queso
-            llanero por kilo. Envío refrigerado en {SITE_CONFIG.region}.
+            llanero por kilo. {SITE_CONFIG.deliverySchedule}.
           </p>
         </div>
 
@@ -124,7 +115,7 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
               </ul>
 
               <button
-                onClick={onOpenCheckout}
+                onClick={() => onOpenCheckout(CHECKOUT_PRODUCTS.box50)}
                 className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#FFB703] to-[#FB8500] hover:from-[#FB8500] hover:to-[#FFB703] text-black font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-[0_10px_30px_rgba(255,183,3,0.3)] transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-2"
               >
                 <span>
@@ -181,18 +172,16 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
                 </li>
               </ul>
 
-              <a
-                href={box100WhatsApp}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                onClick={() => onOpenCheckout(CHECKOUT_PRODUCTS.box100)}
                 className="w-full py-4 px-6 rounded-2xl border-2 border-[#FFB703] text-[#FFB703] hover:bg-[#FFB703]/10 font-extrabold text-sm sm:text-base uppercase tracking-wider transition-all cursor-pointer active:scale-95 flex items-center justify-center gap-2"
               >
-                <MessageCircle className="w-4 h-4" />
                 <span>
-                  Pedir por WhatsApp -{" "}
-                  {formatEurShort(CATALOG_PRICES.box100Price)}
+                  Pedir Caja 100 - {formatEurShort(CATALOG_PRICES.box100Price)}
                 </span>
-              </a>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
@@ -226,14 +215,13 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
                   <span className="text-2xl font-black text-[#FFB703] font-display mb-3">
                     {formatEur(QUESO_LLANERO.pricePerKg, 0)}
                   </span>
-                  <a
-                    href={queso1kgWhatsApp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto text-center text-xs font-bold uppercase tracking-wider py-2.5 rounded-xl bg-[#FFB703] text-black hover:bg-[#FB8500] transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => onOpenCheckout(CHECKOUT_PRODUCTS.queso1kg)}
+                    className="mt-auto text-center text-xs font-bold uppercase tracking-wider py-2.5 rounded-xl bg-[#FFB703] text-black hover:bg-[#FB8500] transition-colors cursor-pointer"
                   >
                     Pedir 1 kg
-                  </a>
+                  </button>
                 </div>
 
                 <div className="rounded-2xl bg-[#080B10] border border-white/10 p-4 flex flex-col">
@@ -243,14 +231,13 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
                   <span className="text-2xl font-black text-[#FFFDF7] font-display mb-3">
                     {formatEur(QUESO_LLANERO.price500g ?? 0)}
                   </span>
-                  <a
-                    href={queso500WhatsApp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto text-center text-xs font-bold uppercase tracking-wider py-2.5 rounded-xl border border-white/20 text-white hover:border-[#FFB703] hover:text-[#FFB703] transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => onOpenCheckout(CHECKOUT_PRODUCTS.queso500g)}
+                    className="mt-auto text-center text-xs font-bold uppercase tracking-wider py-2.5 rounded-xl border border-white/20 text-white hover:border-[#FFB703] hover:text-[#FFB703] transition-colors cursor-pointer"
                   >
                     Pedir 500 g
-                  </a>
+                  </button>
                 </div>
               </div>
             </div>
