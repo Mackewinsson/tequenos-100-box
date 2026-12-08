@@ -174,7 +174,8 @@ export function SeoPageTemplate({ page }: { page: SeoPageData }) {
             Haz tu pedido directo de obrador en Málaga
           </h2>
           <p className="text-xs sm:text-sm text-white/70 max-w-xl mx-auto mb-6">
-            {BOX50_PRODUCT.name} con salsa tártara artesana de regalo y entrega refrigerada 24/48h en {SITE_CONFIG.region}.
+            {BOX50_PRODUCT.name} con salsa tártara artesana de regalo y entrega
+            refrigerada en {SITE_CONFIG.region}. {SITE_CONFIG.paymentMethod}.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <Link

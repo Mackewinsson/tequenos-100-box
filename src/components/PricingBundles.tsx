@@ -22,6 +22,7 @@ import {
   formatEur,
   formatEurShort,
 } from "@/config/catalog.config";
+import { CashOnDeliveryNote } from "@/components/CashOnDeliveryNote";
 
 interface PricingBundlesProps {
   onOpenCheckout: (product?: CheckoutProduct) => void;
@@ -112,6 +113,7 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
                   <ShieldCheck className="w-4 h-4 text-[#FFB703] shrink-0" />
                   <span>Listos en 6 min (sin descongelar)</span>
                 </li>
+                <CashOnDeliveryNote />
               </ul>
 
               <button
@@ -170,6 +172,7 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
                   <Gift className="w-4 h-4 text-[#FB8500] shrink-0" />
                   <span>Salsa tártara incluida</span>
                 </li>
+                <CashOnDeliveryNote />
               </ul>
 
               <button
@@ -201,10 +204,11 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
                 <p className="text-xs sm:text-sm text-white/70 leading-relaxed mb-4 max-w-xl">
                   {QUESO_LLANERO.description}
                 </p>
-                <p className="text-xs text-white/50">
+                <p className="text-xs text-white/50 mb-3">
                   Fundido: {QUESO_LLANERO.meltProfile}. Ideal para{" "}
                   {QUESO_LLANERO.bestFor.toLowerCase()}.
                 </p>
+                <CashOnDeliveryNote variant="badge" />
               </div>
 
               <div className="grid grid-cols-2 gap-3 w-full lg:w-auto lg:min-w-[320px]">
@@ -245,8 +249,8 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
         </div>
 
         <p className="text-[11px] text-white/40 text-center mt-8">
-          Sin suscripciones • Pago seguro al verificar la franja de entrega •
-          Precios públicos IVA incluido donde aplica
+          Sin suscripciones • {SITE_CONFIG.paymentMethod} • Precios públicos IVA
+          incluido donde aplica
         </p>
       </div>
     </section>

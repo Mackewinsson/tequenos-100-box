@@ -2,11 +2,16 @@
 
 import React, { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
+import { SITE_CONFIG } from "@/config/catalog.config";
 
 export const FaqSection: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const faqs = [
+    {
+      q: "¿Cómo se paga el pedido?",
+      a: `${SITE_CONFIG.paymentMethod}. No cobramos por adelantado ni con tarjeta online: reservamos tu pedido y liquidas en mano cuando llega el reparto del sábado en Málaga capital.`,
+    },
     {
       q: "¿Cómo vienen empacados los 50 tequeños crudos?",
       a: "La caja contiene 50 unidades de tequeños crudos ultracongelados protegidos en bandejas termo-selladas con separadores para evitar que se peguen. De esta forma, cocinas únicamente los que vayas a consumir en cada momento (10, 15, 20...) manteniendo el resto sellado y protegido del frío en tu congelador hasta 6 meses.",

@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Sparkles, ShieldCheck, Clock, Snowflake, Star, ArrowRight } from "lucide-react";
+import { Sparkles, ShieldCheck, Clock, Snowflake, Banknote, ArrowRight } from "lucide-react";
 import {
   BOX50_DISCOUNT_PERCENT,
   BOX50_PRODUCT,
   BOX50_UNIT_PRICE,
   CATALOG_PRICES,
+  SITE_CONFIG,
   buildWhatsAppUrl,
   formatEur,
   formatEurShort,
@@ -107,8 +108,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
                 <span>50 Uds Crudas</span>
               </div>
               <div className="flex items-center gap-2 bg-[#10151E] px-3 py-2 rounded-xl border border-white/5">
-                <Star className="w-3.5 h-3.5 text-[#FFB703] fill-[#FFB703] shrink-0" />
-                <span>4.9/5 (1.200+)</span>
+                <Banknote className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <span>Efectivo a la entrega</span>
               </div>
             </div>
 
