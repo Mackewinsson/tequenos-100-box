@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { Sparkles, ShieldCheck, Clock, Snowflake, Banknote, ArrowRight } from "lucide-react";
 import {
@@ -19,7 +19,6 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
-  const [activePhoto, setActivePhoto] = useState<"platter" | "box">("platter");
 
   return (
     <section className="relative pt-8 pb-16 md:pt-14 md:pb-24 overflow-hidden">
@@ -122,32 +121,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
               {/* Image Frame Container */}
               <div className="relative rounded-3xl bg-gradient-to-b from-[#18202D] to-[#10151E] p-3 border border-white/10 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
                 
-                {/* Photo Tabs Switcher */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 px-1 pt-1">
-                  <div className="flex items-center gap-1 bg-[#080B10]/80 p-1 rounded-xl border border-white/5 w-full sm:w-auto">
-                    <button
-                      onClick={() => setActivePhoto("platter")}
-                      className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-center ${
-                        activePhoto === "platter"
-                          ? "bg-[#FFB703] text-black shadow-sm"
-                          : "text-white/60 hover:text-white"
-                      }`}
-                    >
-                      Servidos & Queso Fundido
-                    </button>
-                    <button
-                      onClick={() => setActivePhoto("box")}
-                      className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-center ${
-                        activePhoto === "box"
-                          ? "bg-[#FFB703] text-black shadow-sm"
-                          : "text-white/60 hover:text-white"
-                      }`}
-                    >
-                      Caja Premium (50 Uds)
-                    </button>
-                  </div>
+                {/* Header Badges */}
+                <div className="flex items-center justify-between gap-2 mb-3 px-1 pt-1">
+                  <span className="text-[11px] sm:text-xs font-bold text-[#FFB703] bg-[#080B10]/80 px-3 py-1.5 rounded-xl border border-white/5">
+                    Servidos &amp; Queso Fundido
+                  </span>
 
-                  <span className="text-[10px] sm:text-[11px] text-emerald-400 font-bold bg-emerald-950/70 border border-emerald-500/20 px-2.5 py-1 rounded-full flex items-center gap-1 self-start sm:self-auto">
+                  <span className="text-[10px] sm:text-[11px] text-emerald-400 font-bold bg-emerald-950/70 border border-emerald-500/20 px-2.5 py-1 rounded-full flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                     En Frío 24/48h
                   </span>
@@ -156,8 +136,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
                 {/* Primary Photo Showcase */}
                 <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-white/5 group">
                   <Image
-                    src={activePhoto === "platter" ? "/images/hero-platter.jpg" : "/images/party-box.jpg"}
-                    alt={activePhoto === "platter" ? "Tequeños artesanales con queso fundido" : "Caja Premium de 50 tequeños crudos"}
+                    src="/images/hero-platter.jpg"
+                    alt="Tequeños artesanales con queso fundido"
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -172,7 +152,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
                     <div className="bg-[#080B10]/80 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10 flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-[#FFB703]" />
                       <span className="font-semibold">
-                        {activePhoto === "platter" ? "Masa Crujiente & Queso Fundido" : "Caja Premium • 50 Tequeños Crudos"}
+                        Masa Crujiente &amp; Queso Fundido
                       </span>
                     </div>
 

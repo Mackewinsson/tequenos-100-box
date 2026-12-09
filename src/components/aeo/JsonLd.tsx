@@ -52,7 +52,7 @@ export function HomeJsonLd() {
         "@id": `${SITE_CONFIG.siteUrl}/#product-box50`,
         name: BOX50_PRODUCT.name,
         description: `${CATALOG_PRICES.box50Units} tequeños crudos de queso blanco llanero auténtico (${formatUnitNote()}) con salsa tártara de regalo y envío refrigerado 24/48h en ${SITE_CONFIG.region}.`,
-        image: `${SITE_CONFIG.siteUrl}/images/party-box.jpg`,
+        image: `${SITE_CONFIG.siteUrl}/images/hero-platter.jpg`,
         brand: {
           "@type": "Brand",
           name: SITE_CONFIG.brandName,
@@ -71,7 +71,7 @@ export function HomeJsonLd() {
         "@id": `${SITE_CONFIG.siteUrl}/#product-box100`,
         name: BOX100_PRODUCT.name,
         description: `${CATALOG_PRICES.box100Units} tequeños crudos de queso blanco llanero (${BOX100_UNIT_PRICE.toFixed(2).replace(".", ",")} €/ud) con envío refrigerado 24/48h en ${SITE_CONFIG.region}.`,
-        image: `${SITE_CONFIG.siteUrl}/images/party-box.jpg`,
+        image: `${SITE_CONFIG.siteUrl}/images/hero-platter.jpg`,
         brand: {
           "@type": "Brand",
           name: SITE_CONFIG.brandName,
