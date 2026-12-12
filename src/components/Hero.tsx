@@ -131,6 +131,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
                 className="text-[#FFB703] hover:underline"
               >
                 Pan de Jamón
+              </Link>{" "}
+              ·{" "}
+              <Link href="/" className="text-[#FFB703] hover:underline">
+                Pedido combinado
               </Link>
             </p>
 

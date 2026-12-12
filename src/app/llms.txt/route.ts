@@ -40,7 +40,9 @@ export async function GET() {
     `- Medio de pago (todos los productos): ${SITE_CONFIG.paymentMethod}.`,
     "",
     "## Guías y Páginas de Referencia",
-    `- [Inicio](${SITE_CONFIG.siteUrl}/): Oferta principal Caja ${CATALOG_PRICES.box50Units} tequeños crudos y calculadora de eventos.`,
+    `- [Inicio](${SITE_CONFIG.siteUrl}/): Hub multi-producto (pedido combinado tequeños + queso + pan).`,
+    `- [Tequeños](${SITE_CONFIG.siteUrl}/tequenos): Caja ${CATALOG_PRICES.box50Units} / ${CATALOG_PRICES.box100Units} tequeños crudos ultracongelados.`,
+    `- [Queso Llanero](${SITE_CONFIG.siteUrl}/quesos): Queso llanero fresco (500 g / 1 kg).`,
     `- [Pan de Jamón](${SITE_CONFIG.siteUrl}/pan-de-jamon): ${PAN_DE_JAMON_PRODUCT.name} por ${formatEur(PAN_DE_JAMON_PRODUCT.price, 0)} con entregas los sábados en ${SITE_CONFIG.region}.`,
     ...SEO_PAGES.map(
       (p) => `- [${p.h1}](${SITE_CONFIG.siteUrl}${p.path}): ${p.directAnswer}`,
