@@ -57,7 +57,7 @@ export const Footer: React.FC = () => {
             </h4>
             <div className="flex items-center gap-2 text-white/60">
               <Snowflake className="w-4 h-4 text-[#FFB703] shrink-0" />
-              <span>Envío refrigerado 24/48h en {SITE_CONFIG.region}</span>
+              <span>{SITE_CONFIG.deliverySchedule}</span>
             </div>
             <div className="flex items-center gap-2 text-white/60">
               <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />

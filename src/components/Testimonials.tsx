@@ -6,7 +6,7 @@ import { Star, Quote, CheckCircle } from "lucide-react";
 export const Testimonials: React.FC = () => {
   const reviews = [
     {
-      name: "Carlos M. (Madrid)",
+      name: "Carlos M. (Teatinos, Málaga)",
       role: "Organizador de cumpleaños (30 invitados)",
       quote:
         "Pedí 2 cajas para mi fiesta de 30 años y volaron en 15 minutos. Ninguno se rompió en el airfryer, el queso estira una barbaridad y nos salió a menos de 3€ por persona. No vuelvo a comprar tequeños en el supermercado jamás.",
@@ -14,15 +14,15 @@ export const Testimonials: React.FC = () => {
       date: "Hace 4 días",
     },
     {
-      name: "Valentina R. (Barcelona)",
+      name: "Valentina R. (Centro, Málaga)",
       role: "Auténtica tequeño lover",
       quote:
-        "Como venezolana viviendo en España, soy súper exigente con el queso. Este es queso llanero de verdad, con su salinidad perfecta. La masa es crujiente y nada grasienta. La Caja de 50 tequeños crudos es comodísima: cocinas unos pocos cuando tienes antojo o toda la caja en una cena con amigos.",
+        "Como venezolana viviendo en Málaga, soy súper exigente con el queso. Este es queso llanero de verdad, con su salinidad perfecta. La masa es crujiente y nada grasienta. La Caja de 50 tequeños crudos es comodísima: cocinas unos pocos cuando tienes antojo o toda la caja en una cena con amigos.",
       rating: 5,
       date: "Hace 1 semana",
     },
     {
-      name: "Lucía P. (Valencia)",
+      name: "Lucía P. (Carretera de Cádiz)",
       role: "Anfitriona de cenas con amigos",
       quote:
         "Los preparé en el airfryer en 7 minutos y mis amigos no se creían que no eran de restaurante. El queso se estira infinito y la salsa tártara que viene de regalo está increíble. Es un salvavidas tener una caja en el congelador para cuando vienen visitas.",

@@ -17,8 +17,8 @@ export const FaqSection: React.FC = () => {
       a: "La caja contiene 50 unidades de tequeños crudos ultracongelados protegidos en bandejas termo-selladas con separadores para evitar que se peguen. De esta forma, cocinas únicamente los que vayas a consumir en cada momento (10, 15, 20...) manteniendo el resto sellado y protegido del frío en tu congelador hasta 6 meses.",
     },
     {
-      q: "¿Cómo funciona el envío refrigerado y qué pasa si no estoy en casa?",
-      a: "Enviamos mediante transporte exprés en cajas isotérmicas profesionales con geles acumuladores de frío de grado alimentario que garantizan la temperatura bajo cero durante 48 horas. Recibirás un SMS con el horario estimado de entrega y podrás gestionar un cambio de hora o punto de recogida si no te encuentras en el domicilio.",
+      q: "¿Cómo funciona el reparto y qué pasa si no estoy en casa?",
+      a: `Repartimos solo los sábados en Málaga capital con transporte refrigerado (${SITE_CONFIG.coldChainNote.toLowerCase()}). Te escribimos por WhatsApp para fijar la franja horaria. Si no puedes estar, podemos dejarlo con un vecino o reprogramar al sábado siguiente.`,
     },
     {
       q: "¿Cuánto tiempo duran en el congelador?",

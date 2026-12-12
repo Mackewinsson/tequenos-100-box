@@ -1,11 +1,29 @@
 import { NextResponse } from "next/server";
-import { BOX50_PRODUCT, CATALOG_PRICES, SITE_CONFIG } from "@/config/catalog.config";
+import {
+  BOX50_PRODUCT,
+  CATALOG_PRICES,
+  SITE_CONFIG,
+} from "@/config/catalog.config";
 import { sendWaitlistEmails } from "@/lib/email";
 import { createWaitlistLead, getWaitlistStats } from "@/lib/leads";
+import { sendMetaCapiEvent } from "@/lib/meta-pixel";
 
 const PRODUCT_DEFAULT = BOX50_PRODUCT.name;
 const DESCRIPTION_DEFAULT = BOX50_PRODUCT.description;
 const PRICE_DEFAULT = CATALOG_PRICES.box50Price;
+
+function readCookie(
+  cookieHeader: string | null,
+  name: string,
+): string | null {
+  if (!cookieHeader) return null;
+  const match = cookieHeader
+    .split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${name}=`));
+  if (!match) return null;
+  return decodeURIComponent(match.slice(name.length + 1));
+}
 
 export async function POST(request: Request) {
   try {
@@ -25,10 +43,13 @@ export async function POST(request: Request) {
         ? body.price
         : PRICE_DEFAULT;
     const notes = typeof body.notes === "string" ? body.notes : "";
+    const contentIds = Array.isArray(body.contentIds)
+      ? body.contentIds.filter((id: unknown) => typeof id === "string")
+      : [];
 
-    if (!email.trim() && !phone.trim()) {
+    if (!phone.trim()) {
       return NextResponse.json(
-        { error: "Se requiere al menos un email o teléfono de contacto." },
+        { error: "Se requiere un teléfono WhatsApp para confirmar la entrega." },
         { status: 400 },
       );
     }
@@ -65,6 +86,31 @@ export async function POST(request: Request) {
         console.error("[LEAD] webhook error:", err);
       });
     }
+
+    const cookieHeader = request.headers.get("cookie");
+    const forwarded = request.headers.get("x-forwarded-for");
+    const clientIp = forwarded?.split(",")[0]?.trim() || null;
+
+    sendMetaCapiEvent({
+      eventName: "Lead",
+      eventId: lead.id,
+      value: lead.price,
+      contentName: lead.product,
+      contentIds: contentIds.length ? contentIds : undefined,
+      user: {
+        email: lead.email,
+        phone: lead.phone,
+        firstName: lead.name,
+        city: lead.city,
+        clientIp,
+        userAgent: request.headers.get("user-agent"),
+        eventSourceUrl: request.headers.get("referer") || SITE_CONFIG.siteUrl,
+        fbp: readCookie(cookieHeader, "_fbp"),
+        fbc: readCookie(cookieHeader, "_fbc"),
+      },
+    }).catch((err) => {
+      console.error("[META_CAPI] lead error:", err);
+    });
 
     console.info(
       `[LEAD] new ${lead.id} #${lead.waitlistPosition} email=${emailResult.confirmationSent} owner=${emailResult.ownerNotified}${emailResult.skippedReason ? ` reason=${emailResult.skippedReason}` : ""}`,

@@ -26,6 +26,8 @@ import {
 import { CheckoutModal } from "@/components/CheckoutModal";
 import { CashOnDeliveryNote } from "@/components/CashOnDeliveryNote";
 import { Footer } from "@/components/Footer";
+import { ViewContentTracker } from "@/components/ViewContentTracker";
+import { StickyMobileBar } from "@/components/StickyMobileBar";
 
 export function QuesosLandingClient() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
@@ -40,6 +42,14 @@ export function QuesosLandingClient() {
 
   return (
     <main className="min-h-screen bg-[#0A0E14] text-[#FFFDF5] selection:bg-[#FFB703] selection:text-black">
+      <ViewContentTracker
+        contentName={QUESO_LLANERO.name}
+        contentIds={[
+          CHECKOUT_PRODUCTS.queso1kg.id,
+          CHECKOUT_PRODUCTS.queso500g.id,
+        ]}
+        value={QUESO_LLANERO.pricePerKg}
+      />
       {/* Announcement Bar */}
       <div className="bg-gradient-to-r from-[#FFB703] via-[#FB8500] to-[#E63946] text-black font-semibold text-xs py-1.5 px-4 text-center">
         <span className="inline-flex items-center gap-1.5 font-bold tracking-tight">
@@ -301,13 +311,12 @@ export function QuesosLandingClient() {
                 </li>
                 <CashOnDeliveryNote className="text-white/85" />
               </ul>
-              <button
-                type="button"
-                onClick={() => openCheckoutWith(CHECKOUT_PRODUCTS.box50)}
-                className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors"
+              <Link
+                href="/"
+                className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors text-center block"
               >
-                Pedir Caja 50 Tequeños
-              </button>
+                Ver landing de tequeños
+              </Link>
             </div>
           </div>
         </div>
@@ -315,10 +324,20 @@ export function QuesosLandingClient() {
 
       <Footer />
 
+      <StickyMobileBar
+        onOpenCheckout={() => openCheckoutWith(CHECKOUT_PRODUCTS.queso1kg)}
+        titleLabel="Queso Llanero"
+        priceLabel={formatEur(QUESO_LLANERO.pricePerKg, 0)}
+        unitLabel="/kg"
+        ctaLabel={`Pedir - ${formatEurShort(QUESO_LLANERO.pricePerKg)}`}
+        whatsappText={`Hola, quiero pedir ${QUESO_LLANERO.name} para entrega el sábado en Málaga capital`}
+      />
+
       <CheckoutModal
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
         product={selectedProduct}
+        catalog="quesos"
       />
     </main>
   );

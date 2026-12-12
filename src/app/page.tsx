@@ -11,8 +11,10 @@ import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { StickyMobileBar } from "@/components/StickyMobileBar";
 import { CheckoutModal } from "@/components/CheckoutModal";
+import { ViewContentTracker } from "@/components/ViewContentTracker";
 import { HomeJsonLd } from "@/components/aeo/JsonLd";
 import {
+  CATALOG_PRICES,
   CHECKOUT_PRODUCTS,
   type CheckoutProduct,
 } from "@/config/catalog.config";
@@ -39,38 +41,26 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#0A0E14] text-[#FFFDF5] selection:bg-[#FFB703] selection:text-black">
       <HomeJsonLd />
-      {/* Navigation */}
+      <ViewContentTracker
+        contentName={CHECKOUT_PRODUCTS.box50.name}
+        contentIds={[CHECKOUT_PRODUCTS.box50.id, CHECKOUT_PRODUCTS.box100.id]}
+        value={CATALOG_PRICES.box50Price}
+      />
       <Navbar onOpenCheckout={handleOpenCheckout} />
-
-      {/* Hero Section */}
       <Hero onOpenCheckout={handleOpenCheckout} />
-
-      {/* Signature: Party Guests & Cost Math Calculator */}
       <PartyCalculator onOpenCheckout={handleOpenCheckout} />
-
-      {/* Quality, Zero Leaks & 6 Min Prep */}
       <ProductAnatomy />
-
-      {/* Public pricing: tequeños packs (50/100) + queso llanero */}
       <PricingBundles onOpenCheckout={handleOpenCheckout} />
-
-      {/* Social Proof & Customer Reviews */}
       <Testimonials />
-
-      {/* Frequently Asked Questions */}
       <FaqSection />
-
-      {/* Footer */}
       <Footer />
-
-      {/* Persistent Bottom Bar for Mobile Viewports */}
       <StickyMobileBar onOpenCheckout={handleOpenCheckout} />
-
-      {/* Checkout & Order Registration Modal */}
+      {/* Home keeps the full multi-product cart */}
       <CheckoutModal
         isOpen={isCheckoutOpen}
         onClose={handleCloseCheckout}
         product={selectedProduct}
+        catalog="all"
       />
     </main>
   );

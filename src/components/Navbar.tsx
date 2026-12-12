@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
           <span className="text-white/40">•</span>
           <span>1.200+ Cajas Enviadas</span>
           <span className="text-white/40">•</span>
-          <span className="text-emerald-400 font-medium">Envío Frío 24/48h</span>
+          <span className="text-emerald-400 font-medium">Sábados · Málaga</span>
         </div>
 
         {/* Action CTAs */}

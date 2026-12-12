@@ -20,10 +20,30 @@ export const SITE_CONFIG = {
   whatsappNumber,
   leadWebhookUrl,
   region: "Málaga capital",
+  /** Single customer-facing delivery promise — keep all UI in sync. */
   deliverySchedule: "Entregas los sábados en Málaga capital",
+  deliveryFeeNote: "Envío refrigerado incluido en Málaga capital",
+  coldChainNote: "Cadena de frío garantizada (−18 °C)",
   /** Medio de pago único en todos los productos. */
   paymentMethod: "Pago en efectivo al momento de la entrega",
+  paymentMethodShort: "Sin pago online · Efectivo a la entrega",
 } as const;
+
+/** Product families used to scope checkout on dedicated landings. */
+export const CHECKOUT_CATALOGS = {
+  all: [
+    "box50",
+    "box100",
+    "panDeJamon",
+    "queso1kg",
+    "queso500g",
+  ],
+  tequenos: ["box50", "box100"],
+  panDeJamon: ["panDeJamon"],
+  quesos: ["queso1kg", "queso500g"],
+} as const;
+
+export type CheckoutCatalogKey = keyof typeof CHECKOUT_CATALOGS;
 
 export type CheckoutProduct = {
   id: string;
@@ -214,4 +234,15 @@ export function buildWhatsAppUrl(text: string): string {
   return digits
     ? `https://wa.me/${digits}?text=${encoded}`
     : `https://wa.me/?text=${encoded}`;
+}
+
+export type CheckoutCatalogProductKey =
+  (typeof CHECKOUT_CATALOGS)[CheckoutCatalogKey][number];
+
+export function getCheckoutProductsForCatalog(
+  catalog: CheckoutCatalogKey = "all",
+): CheckoutProduct[] {
+  return CHECKOUT_CATALOGS[catalog].map(
+    (key) => CHECKOUT_PRODUCTS[key as keyof typeof CHECKOUT_PRODUCTS],
+  );
 }

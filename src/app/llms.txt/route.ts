@@ -14,7 +14,7 @@ export async function GET() {
   const lines: string[] = [
     `# ${SITE_CONFIG.brandName} (${SITE_CONFIG.siteUrl})`,
     "",
-    `> Obrador artesanal de tequeños venezolanos de queso blanco llanero con reparto refrigerado (-18 °C) en 24/48h en ${SITE_CONFIG.region}.`,
+    `> Obrador artesanal de tequeños venezolanos de queso blanco llanero. ${SITE_CONFIG.deliverySchedule}. ${SITE_CONFIG.coldChainNote}.`,
     "",
     "## Precios Públicos (particulares)",
     `- ${BOX50_PRODUCT.name}: ${formatEur(CATALOG_PRICES.box50Price)} (${formatEur(BOX50_UNIT_PRICE)}/ud, antes ${formatEur(CATALOG_PRICES.box50CompareAt)}, incluye salsa tártara artesana).`,
