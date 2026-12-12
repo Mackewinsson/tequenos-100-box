@@ -11,26 +11,46 @@ import {
   formatEurShort,
 } from "@/config/catalog.config";
 
+type ActiveProduct = "home" | "tequenos" | "quesos" | "panDeJamon";
+
 interface NavbarProps {
   onOpenCheckout: () => void;
+  activeProduct?: ActiveProduct;
+  /** CTA label override (hub uses combined order language). */
+  ctaLabel?: string;
+  announcementExtra?: string;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
+function navLinkClass(active: boolean, visibility: "sm" | "lg" = "sm") {
+  const visible =
+    visibility === "lg" ? "hidden lg:inline-flex" : "hidden sm:inline-flex";
+  const tone = active
+    ? "text-[#FFB703] bg-[#FFB703]/10 border-[#FFB703]/40"
+    : "text-white/80 hover:text-[#FFB703] bg-white/[0.04] border-white/10";
+  return `${visible} items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors whitespace-nowrap ${tone}`;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenCheckout,
+  activeProduct = "tequenos",
+  ctaLabel,
+  announcementExtra,
+}) => {
   return (
     <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#080B10]/85 border-b border-white/[0.08] transition-all">
-      {/* Top Gastro Announcement Bar */}
       <div className="bg-gradient-to-r from-[#FFB703] via-[#FB8500] to-[#E63946] text-black font-semibold text-xs py-1.5 px-4 text-center">
         <span className="inline-flex items-center gap-1.5 font-bold tracking-tight">
           <Sparkles className="w-3.5 h-3.5 fill-black shrink-0" />
-          {SITE_CONFIG.deliverySchedule} • <strong>{BOX50_PRODUCT.name} por {formatEurShort(CATALOG_PRICES.box50Price)}</strong>
+          {SITE_CONFIG.deliverySchedule} •{" "}
+          <strong>
+            {announcementExtra ??
+              `${BOX50_PRODUCT.name} por ${formatEurShort(CATALOG_PRICES.box50Price)}`}
+          </strong>
         </span>
       </div>
 
-      {/* Main Bar */}
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        
-        {/* Brand Logo */}
-        <a href="#" className="flex items-center gap-2.5 group">
+        <Link href="/" className="flex items-center gap-2.5 group">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FFB703] via-[#FB8500] to-[#D97706] flex items-center justify-center font-black text-black text-sm shadow-[0_0_20px_rgba(255,183,3,0.35)] group-hover:scale-105 transition-transform">
             {SITE_CONFIG.brandShort}
           </div>
@@ -42,30 +62,31 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
               {SITE_CONFIG.brandTagline}
             </span>
           </div>
-        </a>
+        </Link>
 
-        {/* Trust Proof Badge (Eliminates navigation leaks) */}
         <div className="hidden md:flex items-center gap-2 text-xs font-semibold text-white/70 bg-white/[0.04] px-3.5 py-1.5 rounded-full border border-white/10">
           <span className="flex text-[#FFB703]">★★★★★</span>
           <span className="text-white font-bold">4.9/5</span>
           <span className="text-white/40">•</span>
-          <span>1.200+ Cajas Enviadas</span>
-          <span className="text-white/40">•</span>
           <span className="text-emerald-400 font-medium">Sábados · Málaga</span>
         </div>
 
-        {/* Action CTAs */}
         <div className="flex items-center gap-2.5">
           <Link
-            href="/quesos"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-[#FFB703] bg-white/[0.04] border border-white/10 transition-colors whitespace-nowrap"
+            href="/tequenos"
+            className={navLinkClass(activeProduct === "tequenos")}
           >
-            Queso Llanero
+            Tequeños
           </Link>
-
+          <Link
+            href="/quesos"
+            className={navLinkClass(activeProduct === "quesos")}
+          >
+            Queso
+          </Link>
           <Link
             href="/pan-de-jamon"
-            className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-[#FFB703] bg-white/[0.04] border border-white/10 transition-colors whitespace-nowrap"
+            className={navLinkClass(activeProduct === "panDeJamon", "lg")}
           >
             Pan de Jamón
           </Link>
@@ -87,7 +108,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCheckout }) => {
             className="flex items-center gap-2 bg-[#FFB703] hover:bg-[#FB8500] text-black font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl transition-all shadow-[0_0_20px_rgba(255,183,3,0.3)] hover:shadow-[0_0_30px_rgba(251,133,0,0.5)] active:scale-95 cursor-pointer whitespace-nowrap"
           >
             <ShoppingBag className="w-4 h-4" />
-            <span>Comprar Caja - {formatEurShort(CATALOG_PRICES.box50Price)}</span>
+            <span>
+              {ctaLabel ??
+                `Comprar Caja - ${formatEurShort(CATALOG_PRICES.box50Price)}`}
+            </span>
           </button>
         </div>
       </nav>

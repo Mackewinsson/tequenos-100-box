@@ -12,6 +12,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 1,
   };
 
+  const tequenosEntry: MetadataRoute.Sitemap[number] = {
+    url: `${SITE_CONFIG.siteUrl}/tequenos`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.98,
+  };
+
   const quesosEntry: MetadataRoute.Sitemap[number] = {
     url: `${SITE_CONFIG.siteUrl}/quesos`,
     lastModified: now,
@@ -33,5 +40,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: page.category === "zonas" ? 0.8 : 0.9,
   }));
 
-  return [homeEntry, quesosEntry, panDeJamonEntry, ...seoEntries];
+  return [homeEntry, tequenosEntry, quesosEntry, panDeJamonEntry, ...seoEntries];
 }
