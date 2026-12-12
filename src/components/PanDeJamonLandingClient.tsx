@@ -29,6 +29,8 @@ import {
 import { CheckoutModal } from "@/components/CheckoutModal";
 import { CashOnDeliveryNote } from "@/components/CashOnDeliveryNote";
 import { Footer } from "@/components/Footer";
+import { ViewContentTracker } from "@/components/ViewContentTracker";
+import { StickyMobileBar } from "@/components/StickyMobileBar";
 
 const PAN_FAQS = [
   {
@@ -66,6 +68,11 @@ export function PanDeJamonLandingClient() {
 
   return (
     <main className="min-h-screen bg-[#0A0E14] text-[#FFFDF5] selection:bg-[#FFB703] selection:text-black">
+      <ViewContentTracker
+        contentName={PAN_DE_JAMON_PRODUCT.name}
+        contentIds={[CHECKOUT_PRODUCTS.panDeJamon.id]}
+        value={PAN_DE_JAMON_PRODUCT.price}
+      />
       {/* Announcement Bar */}
       <div className="bg-gradient-to-r from-[#FFB703] via-[#FB8500] to-[#E63946] text-black font-semibold text-xs py-1.5 px-4 text-center">
         <span className="inline-flex items-center gap-1.5 font-bold tracking-tight">
@@ -302,13 +309,12 @@ export function PanDeJamonLandingClient() {
                 </li>
                 <CashOnDeliveryNote className="text-white/85" />
               </ul>
-              <button
-                type="button"
-                onClick={() => openCheckoutWith(CHECKOUT_PRODUCTS.box50)}
-                className="w-full py-3.5 rounded-xl border-2 border-[#FFB703] text-[#FFB703] hover:bg-[#FFB703]/10 font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors"
+              <Link
+                href="/"
+                className="w-full py-3.5 rounded-xl border-2 border-[#FFB703] text-[#FFB703] hover:bg-[#FFB703]/10 font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors text-center block"
               >
-                Pedir Caja 50 Tequeños
-              </button>
+                Ver landing de tequeños
+              </Link>
             </div>
 
             {/* Cross-sell Queso Llanero */}
@@ -337,13 +343,12 @@ export function PanDeJamonLandingClient() {
                 </li>
                 <CashOnDeliveryNote className="text-white/85" />
               </ul>
-              <button
-                type="button"
-                onClick={() => openCheckoutWith(CHECKOUT_PRODUCTS.queso1kg)}
-                className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors"
+              <Link
+                href="/quesos"
+                className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors text-center block"
               >
-                Pedir Queso Llanero 1 kg
-              </button>
+                Ver landing de queso llanero
+              </Link>
             </div>
           </div>
         </div>
@@ -439,10 +444,20 @@ export function PanDeJamonLandingClient() {
 
       <Footer />
 
+      <StickyMobileBar
+        onOpenCheckout={() => openCheckoutWith(CHECKOUT_PRODUCTS.panDeJamon)}
+        titleLabel="Pan de Jamón"
+        priceLabel={formatEur(PAN_DE_JAMON_PRODUCT.price)}
+        unitLabel="pieza"
+        ctaLabel={`Pedir - ${formatEurShort(PAN_DE_JAMON_PRODUCT.price)}`}
+        whatsappText={`Hola, quiero pedir un ${PAN_DE_JAMON_PRODUCT.name} (${formatEurShort(PAN_DE_JAMON_PRODUCT.price)}) para entrega el sábado en Málaga capital`}
+      />
+
       <CheckoutModal
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
         product={selectedProduct}
+        catalog="panDeJamon"
       />
     </main>
   );

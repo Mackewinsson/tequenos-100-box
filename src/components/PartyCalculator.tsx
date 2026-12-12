@@ -147,7 +147,10 @@ export const PartyCalculator: React.FC<PartyCalculatorProps> = ({ onOpenCheckout
             <div>
               <span className="text-xs text-white/50 block">{BOX50_PRODUCT.name}:</span>
               <span className="text-2xl font-black text-white font-display">
-                {formatEur(CATALOG_PRICES.box50Price)} <span className="text-xs text-emerald-400 font-normal ml-1">Envío frío 24/48h incluido</span>
+                {formatEur(CATALOG_PRICES.box50Price)}{" "}
+                <span className="text-xs text-emerald-400 font-normal ml-1">
+                  Envío refrigerado incluido · Sábados Málaga
+                </span>
               </span>
             </div>
 

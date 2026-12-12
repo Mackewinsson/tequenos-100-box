@@ -8,6 +8,8 @@ import {
   formatEur,
   formatEurShort,
 } from "@/config/catalog.config";
+import { MetaPixel } from "@/components/MetaPixel";
+import { getMetaPixelId } from "@/lib/meta-pixel";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: `${BOX50_PRODUCT.name} • ${formatEurShort(CATALOG_PRICES.box50Price)} | ${SITE_CONFIG.brandName}`,
   description:
-    `${CATALOG_PRICES.box50Units} Tequeños de queso blanco llanero auténtico por solo ${formatEurShort(CATALOG_PRICES.box50Price)} (${formatEur(BOX50_UNIT_PRICE)}/ud). Formato de ${CATALOG_PRICES.box50Units} unidades crudas ultracongeladas con salsa tártara de regalo. Listos en 6 minutos. Transporte refrigerado 24/48h en ${SITE_CONFIG.region}.`,
+    `${CATALOG_PRICES.box50Units} Tequeños de queso blanco llanero auténtico por solo ${formatEurShort(CATALOG_PRICES.box50Price)} (${formatEur(BOX50_UNIT_PRICE)}/ud). Formato de ${CATALOG_PRICES.box50Units} unidades crudas ultracongeladas con salsa tártara de regalo. Listos en 6 minutos. ${SITE_CONFIG.deliverySchedule}. ${SITE_CONFIG.paymentMethod}.`,
   keywords: [
     "tequeños málaga",
     "tequeños costa del sol",
@@ -46,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${CATALOG_PRICES.box50Units} Tequeños Crudos por ${formatEurShort(CATALOG_PRICES.box50Price)} • ${SITE_CONFIG.brandName}`,
     description:
-      `Auténtico queso blanco llanero que funde y estira. ${CATALOG_PRICES.box50Units} unidades crudas ultracongeladas por ${formatEurShort(CATALOG_PRICES.box50Price)} con envío refrigerado 24/48h en ${SITE_CONFIG.region}.`,
+      `Auténtico queso blanco llanero que funde y estira. ${CATALOG_PRICES.box50Units} unidades crudas ultracongeladas por ${formatEurShort(CATALOG_PRICES.box50Price)}. ${SITE_CONFIG.deliverySchedule}. ${SITE_CONFIG.paymentMethodShort}.`,
     url: SITE_CONFIG.siteUrl,
     siteName: SITE_CONFIG.brandName,
     type: "website",
@@ -67,12 +69,15 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const metaPixelId = getMetaPixelId();
+
   return (
     <html
       lang="es"
       className={`${outfit.variable} ${plusJakarta.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen bg-[#080B10] text-[#FFFDF7] selection:bg-[#FFB703] selection:text-black">
+        <MetaPixel pixelId={metaPixelId} />
         {children}
       </body>
     </html>

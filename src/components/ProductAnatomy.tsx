@@ -25,7 +25,7 @@ export const ProductAnatomy: React.FC<ProductAnatomyProps> = () => {
             </span>
           </h2>
           <p className="text-xs sm:text-base text-white/60">
-            El gran drama de los tequeños industriales de supermercado: la masa revienta, el queso se sale y te quedas con un rollo hueco. En TequeBox diseñamos cada unidad para que el queso quede 100% dentro.
+            El gran drama de los tequeños industriales de supermercado: la masa revienta, el queso se sale y te quedas con un rollo hueco. En Tequeños Málaga diseñamos cada unidad para que el queso quede 100% dentro.
           </p>
         </div>
 
