@@ -10,6 +10,7 @@ import {
 } from "@/config/catalog.config";
 
 const SEO_FOOTER_LINKS = [
+  { label: "Tequeños crudos Málaga", href: "/tequenos" },
   { label: "Pan de Jamón artesanal Málaga", href: "/pan-de-jamon" },
   { label: "Queso Llanero fresco Málaga", href: "/quesos" },
   { label: "Tequeños al por mayor Málaga", href: "/precios/tequenos-al-por-mayor-malaga" },

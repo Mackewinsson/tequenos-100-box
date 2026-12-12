@@ -81,7 +81,7 @@ export function QuesosLandingClient() {
 
           <div className="flex items-center gap-2.5">
             <Link
-              href="/"
+              href="/tequenos"
               className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white/80 hover:text-[#FFB703] bg-white/[0.04] border border-white/10 transition-colors"
             >
               Ver Tequeños
@@ -312,7 +312,7 @@ export function QuesosLandingClient() {
                 <CashOnDeliveryNote className="text-white/85" />
               </ul>
               <Link
-                href="/"
+                href="/tequenos"
                 className="w-full py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors text-center block"
               >
                 Ver landing de tequeños

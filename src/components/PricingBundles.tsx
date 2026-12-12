@@ -27,10 +27,16 @@ import { CashOnDeliveryNote } from "@/components/CashOnDeliveryNote";
 
 interface PricingBundlesProps {
   onOpenCheckout: (product?: CheckoutProduct) => void;
+  /** Show links to /quesos and /pan-de-jamon (tequeños landing). */
+  showCrossLinks?: boolean;
+  /** If true, claim this page's checkout can mix SKUs; if false, point to home. */
+  combinedCheckoutHint?: boolean;
 }
 
 export const PricingBundles: React.FC<PricingBundlesProps> = ({
   onOpenCheckout,
+  showCrossLinks = true,
+  combinedCheckoutHint = false,
 }) => {
 
   return (
@@ -190,50 +196,64 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
           </div>
         </div>
 
-        {/* Cross-links to dedicated product landings */}
-        <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-[#FFB703] mb-5 text-center sm:text-left">
-            Más del obrador
-          </h3>
-          <div className="grid sm:grid-cols-2 gap-4">
-            <Link
-              href="/quesos"
-              className="rounded-3xl bg-gradient-to-r from-[#161D29] to-[#10151E] border border-white/10 p-6 hover:border-[#FFB703]/40 transition-colors block"
-            >
-              <h4 className="text-lg font-black font-display text-[#FFFDF7] mb-1">
-                {QUESO_LLANERO.name}
-              </h4>
-              <p className="text-xs text-white/60 mb-3">
-                Desde {formatEur(QUESO_LLANERO.price500g ?? 8.5)} · Landing
-                dedicada
-              </p>
-              <CashOnDeliveryNote variant="badge" />
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#FFB703]">
-                Ver queso llanero <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-            <Link
-              href="/pan-de-jamon"
-              className="rounded-3xl bg-gradient-to-r from-[#161D29] to-[#10151E] border border-white/10 p-6 hover:border-[#FFB703]/40 transition-colors block"
-            >
-              <h4 className="text-lg font-black font-display text-[#FFFDF7] mb-1">
-                Pan de Jamón Artesanal
-              </h4>
-              <p className="text-xs text-white/60 mb-3">
-                {formatEurShort(CHECKOUT_PRODUCTS.panDeJamon.price)} · Landing
-                dedicada
-              </p>
-              <CashOnDeliveryNote variant="badge" />
-              <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#FFB703]">
-                Ver pan de jamón <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
+        {showCrossLinks && (
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#FFB703] mb-5 text-center sm:text-left">
+              Más del obrador
+            </h3>
+            <div className="grid sm:grid-cols-2 gap-4">
+              <Link
+                href="/quesos"
+                className="rounded-3xl bg-gradient-to-r from-[#161D29] to-[#10151E] border border-white/10 p-6 hover:border-[#FFB703]/40 transition-colors block"
+              >
+                <h4 className="text-lg font-black font-display text-[#FFFDF7] mb-1">
+                  {QUESO_LLANERO.name}
+                </h4>
+                <p className="text-xs text-white/60 mb-3">
+                  Desde {formatEur(QUESO_LLANERO.price500g ?? 8.5)} · Landing
+                  dedicada
+                </p>
+                <CashOnDeliveryNote variant="badge" />
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#FFB703]">
+                  Ver queso llanero <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+              <Link
+                href="/pan-de-jamon"
+                className="rounded-3xl bg-gradient-to-r from-[#161D29] to-[#10151E] border border-white/10 p-6 hover:border-[#FFB703]/40 transition-colors block"
+              >
+                <h4 className="text-lg font-black font-display text-[#FFFDF7] mb-1">
+                  Pan de Jamón Artesanal
+                </h4>
+                <p className="text-xs text-white/60 mb-3">
+                  {formatEurShort(CHECKOUT_PRODUCTS.panDeJamon.price)} · Landing
+                  dedicada
+                </p>
+                <CashOnDeliveryNote variant="badge" />
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#FFB703]">
+                  Ver pan de jamón <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            </div>
+            <p className="text-[11px] text-white/45 text-center sm:text-left mt-4">
+              {combinedCheckoutHint ? (
+                <>
+                  En el checkout de esta página puedes combinar tequeños, queso y
+                  pan en el mismo pedido del sábado.
+                </>
+              ) : (
+                <>
+                  Este checkout es solo tequeños. Para combinar con queso o pan
+                  de jamón, usa el{" "}
+                  <Link href="/" className="text-[#FFB703] hover:underline">
+                    pedido combinado en inicio
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
           </div>
-          <p className="text-[11px] text-white/45 text-center sm:text-left mt-4">
-            En el checkout de esta página puedes combinar tequeños, queso y pan
-            en el mismo pedido del sábado.
-          </p>
-        </div>
+        )}
 
         <p className="text-[11px] text-white/40 text-center mt-8">
           Sin suscripciones • {SITE_CONFIG.paymentMethod} • Precios públicos IVA
