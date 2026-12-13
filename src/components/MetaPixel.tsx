@@ -14,6 +14,17 @@ export function MetaPixel({ pixelId }: MetaPixelProps) {
   if (!safeId) return null;
 
   return (
+    <>
+    <noscript>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        height="1"
+        width="1"
+        style={{ display: "none" }}
+        alt=""
+        src={`https://www.facebook.com/tr?id=${safeId}&ev=PageView&noscript=1`}
+      />
+    </noscript>
     <Script id="meta-pixel" strategy="afterInteractive">{`
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -26,5 +37,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '${safeId}');
 fbq('track', 'PageView');
 `}</Script>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 import { SITE_CONFIG } from "@/config/catalog.config";
 
 export function getMetaPixelId(): string {
-  return (process.env.META_PIXEL_ID ?? process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "")
+  return (process.env.META_PIXEL_ID ?? process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "2313008990093626")
     .trim();
 }
 
