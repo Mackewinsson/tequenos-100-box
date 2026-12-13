@@ -119,13 +119,13 @@ export const PartyCalculator: React.FC<PartyCalculatorProps> = ({ onOpenCheckout
 
             <div className="bg-[#0A0E14] p-4 rounded-2xl border border-white/5">
               <span className="text-[11px] uppercase tracking-wider text-white/50 font-semibold block mb-1">
-                Salsa de Regalo
+                Presentación
               </span>
               <div className="text-lg font-black text-emerald-400 font-display flex items-center gap-1.5 mt-1">
                 <Utensils className="w-4 h-4 text-emerald-400" />
-                <span>Tártara 100% Gratis</span>
+                <span>Congelados sin freír</span>
               </div>
-              <p className="text-[11px] text-white/40 mt-1">1 tarro artesanal incluido en cada caja</p>
+              <p className="text-[11px] text-white/40 mt-1">Del congelador a la freidora en 6 min</p>
             </div>
 
             <div className="bg-gradient-to-br from-[#1E2633] to-[#121721] p-4 rounded-2xl border border-[#FFB703]/30 shadow-[0_0_20px_rgba(255,183,3,0.1)]">

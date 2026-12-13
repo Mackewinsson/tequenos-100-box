@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: `${BOX50_PRODUCT.name} • ${formatEurShort(CATALOG_PRICES.box50Price)} | ${SITE_CONFIG.brandName}`,
   description:
-    `${CATALOG_PRICES.box50Units} Tequeños de queso blanco llanero auténtico por solo ${formatEurShort(CATALOG_PRICES.box50Price)} (${formatEur(BOX50_UNIT_PRICE)}/ud). Formato de ${CATALOG_PRICES.box50Units} unidades crudas ultracongeladas con salsa tártara de regalo. Listos en 6 minutos. ${SITE_CONFIG.deliverySchedule}. ${SITE_CONFIG.paymentMethod}.`,
+    `${CATALOG_PRICES.box50Units} Tequeños de queso blanco llanero auténtico por solo ${formatEurShort(CATALOG_PRICES.box50Price)} (${formatEur(BOX50_UNIT_PRICE)}/ud). Formato de ${CATALOG_PRICES.box50Units} unidades sin freír, congeladas para freír en casa. Listos en 6 minutos. ${SITE_CONFIG.deliverySchedule}. ${SITE_CONFIG.paymentMethod}.`,
   keywords: [
     "tequeños málaga",
     "tequeños costa del sol",

@@ -307,7 +307,7 @@ export function QuesosLandingClient() {
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Salsa tártara incluida</span>
+                  <span>Congelados, listos para freír</span>
                 </li>
                 <CashOnDeliveryNote className="text-white/85" />
               </ul>

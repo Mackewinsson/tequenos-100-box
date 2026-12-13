@@ -51,7 +51,7 @@ export function HomeJsonLd() {
         "@type": "Product",
         "@id": `${SITE_CONFIG.siteUrl}/#product-box50`,
         name: BOX50_PRODUCT.name,
-        description: `${CATALOG_PRICES.box50Units} tequeños crudos de queso blanco llanero auténtico (${formatUnitNote()}) con salsa tártara de regalo. ${SITE_CONFIG.deliverySchedule}.`,
+        description: `${CATALOG_PRICES.box50Units} tequeños crudos de queso blanco llanero auténtico (${formatUnitNote()}) sin freír, congelados para freír en casa. ${SITE_CONFIG.deliverySchedule}.`,
         image: `${SITE_CONFIG.siteUrl}/images/hero-platter.jpg`,
         brand: {
           "@type": "Brand",

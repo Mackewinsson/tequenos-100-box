@@ -113,9 +113,9 @@ export const ProductAnatomy: React.FC<ProductAnatomyProps> = () => {
               <Gift className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-xs sm:text-sm font-bold text-white">Salsa Tártara Artesana de Regalo</h4>
+              <h4 className="text-xs sm:text-sm font-bold text-white">Congelados y sin freír</h4>
               <p className="text-[11px] sm:text-xs text-white/60">
-                Cada caja incluye 1 tarro de salsa tártara tradicional sin coste adicional.
+                Llegan crudos y ultracongelados, listos para freír o airfryer directamente del congelador.
               </p>
             </div>
           </div>

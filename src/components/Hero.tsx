@@ -59,7 +59,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenCheckout }) => {
               <strong className="text-white font-semibold underline decoration-[#FFB703] decoration-2">
                 {formatEur(BOX50_UNIT_PRICE)} la unidad
               </strong>
-              , con salsa tártara de regalo.
+              . Sin freír: tú los fríes en casa.
             </p>
 
             <p className="text-xs sm:text-sm text-emerald-400/95 font-semibold mb-5 max-w-lg">

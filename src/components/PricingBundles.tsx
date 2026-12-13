@@ -86,7 +86,7 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
                 {BOX50_PRODUCT.name}
               </h4>
               <p className="text-xs sm:text-sm text-white/70 leading-relaxed mb-5">
-                Tequeños crudos de queso blanco llanero, salsa tártara incluida.
+                Tequeños sin freír de queso blanco llanero, congelados para freír en casa.
                 Ideal para 8–10 personas.
               </p>
 
@@ -114,7 +114,7 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
                 </li>
                 <li className="flex items-center gap-3">
                   <Gift className="w-4 h-4 text-[#FB8500] shrink-0" />
-                  <span>Salsa tártara de regalo</span>
+                  <span>Congelados, sin freír</span>
                 </li>
                 <li className="flex items-center gap-3">
                   <ShieldCheck className="w-4 h-4 text-[#FFB703] shrink-0" />
@@ -177,7 +177,7 @@ export const PricingBundles: React.FC<PricingBundlesProps> = ({
                 </li>
                 <li className="flex items-center gap-3">
                   <Gift className="w-4 h-4 text-[#FB8500] shrink-0" />
-                  <span>Salsa tártara incluida</span>
+                  <span>Congelados, listos para freír</span>
                 </li>
                 <CashOnDeliveryNote />
               </ul>

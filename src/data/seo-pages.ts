@@ -148,7 +148,7 @@ const zonePages: SeoPageData[] = ZONE_CONFIGS.map((zone) => ({
       heading: `Cobertura refrigerada en ${zone.name}`,
       body: `Cubrimos ${zone.areas} manteniendo cadena de frío continua a -18 °C para que el queso llanero llegue intacto y la masa no pierda hojaldrado. Ideal para ${zone.highlight}.`,
       bullets: [
-        `Precio cerrado con salsa tártara artesana incluida en la Caja de ${CATALOG_PRICES.box50Units} uds (${formatEur(CATALOG_PRICES.box50Price)}).`,
+        `Precio cerrado, tequeños sin freír y congelados, en la Caja de ${CATALOG_PRICES.box50Units} uds (${formatEur(CATALOG_PRICES.box50Price)}).`,
         "Listos en 6 minutos en airfryer (190 °C) o 3-4 minutos en sartén sin descongelar.",
         "Conservación hasta 6 meses en congelador doméstico o profesional.",
       ],
@@ -202,7 +202,7 @@ export const SEO_PAGES: SeoPageData[] = [
         `${CATALOG_PRICES.box50Units} uds`,
         formatEur(CATALOG_PRICES.box50Price),
         formatEur(BOX50_UNIT_PRICE),
-        "Reuniones 8-10 personas + tártara gratis",
+        "Reuniones 8-10 personas",
       ],
       [
         "Caja Gran Formato",
@@ -365,7 +365,7 @@ export const SEO_PAGES: SeoPageData[] = [
         heading: "Cómo servirlos recién hechos en un evento sin estrés",
         body: "Los tequeños llegan crudos ultracongelados y se cocinan en tandas de 6 minutos en airfryer o 3-4 minutos en freidora/sartén justo antes de salir a bandeja. Así evitas que la masa se ablande esperando.",
         bullets: [
-          "Incluye salsa tártara artesana en cada caja.",
+          "Llegan sin freír y congelados, listos para cocinar.",
           "Aguantan hasta 6 meses en congelador si sobran unidades.",
           "Entrega refrigerada programada en villas, fincas y domicilios de Málaga.",
         ],

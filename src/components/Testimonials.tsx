@@ -25,7 +25,7 @@ export const Testimonials: React.FC = () => {
       name: "Lucía P. (Carretera de Cádiz)",
       role: "Anfitriona de cenas con amigos",
       quote:
-        "Los preparé en el airfryer en 7 minutos y mis amigos no se creían que no eran de restaurante. El queso se estira infinito y la salsa tártara que viene de regalo está increíble. Es un salvavidas tener una caja en el congelador para cuando vienen visitas.",
+        "Los preparé en el airfryer en 7 minutos y mis amigos no se creían que no eran de restaurante. El queso se estira infinito y se fríen directamente congelados. Es un salvavidas tener una caja en el congelador para cuando vienen visitas.",
       rating: 5,
       date: "Hace 2 semanas",
     },

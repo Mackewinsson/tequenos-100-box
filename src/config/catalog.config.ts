@@ -183,14 +183,14 @@ export const CHECKOUT_PRODUCTS = {
   box50: {
     id: "box-50",
     name: BOX50_PRODUCT.name,
-    description: `${BOX50_PRODUCT.description} (1,25 kg) • Queso llanero + salsa tártara`,
+    description: `${BOX50_PRODUCT.description} (1,25 kg) • Sin freír, congelados`,
     price: BOX50_PRODUCT.price,
     badge: "Tequeños · Más pedida",
   },
   box100: {
     id: "box-100",
     name: BOX100_PRODUCT.name,
-    description: `${BOX100_PRODUCT.description} (2,5 kg) • Queso llanero + salsa tártara`,
+    description: `${BOX100_PRODUCT.description} (2,5 kg) • Sin freír, congelados`,
     price: BOX100_PRODUCT.price,
     badge: "Tequeños · Formato fiesta",
   },
