@@ -12,6 +12,45 @@ import type { SeoPageData } from "@/data/seo-pages";
 
 const STORE_ID = `${SITE_CONFIG.siteUrl}/#store`;
 
+function buildShippingDetails() {
+  return {
+    "@type": "OfferShippingDetails",
+    shippingRate: {
+      "@type": "MonetaryAmount",
+      value: "0.00",
+      currency: "EUR",
+    },
+    shippingDestination: {
+      "@type": "DefinedRegion",
+      addressCountry: "ES",
+      addressRegion: "AN",
+    },
+    deliveryTime: {
+      "@type": "ShippingDeliveryTime",
+      handlingTime: {
+        "@type": "QuantitativeValue",
+        minValue: 0,
+        maxValue: 6,
+        unitCode: "DAY",
+      },
+      transitTime: {
+        "@type": "QuantitativeValue",
+        minValue: 0,
+        maxValue: 1,
+        unitCode: "DAY",
+      },
+    },
+  };
+}
+
+function buildReturnPolicy() {
+  return {
+    "@type": "MerchantReturnPolicy",
+    applicableCountry: "ES",
+    returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+  };
+}
+
 function buildStoreNode() {
   return {
     "@type": ["Store", "FoodEstablishment"],
@@ -64,6 +103,8 @@ export function HomeJsonLd() {
           price: CATALOG_PRICES.box50Price.toFixed(2),
           availability: "https://schema.org/InStock",
           seller: { "@id": STORE_ID },
+          shippingDetails: buildShippingDetails(),
+          hasMerchantReturnPolicy: buildReturnPolicy(),
         },
       },
       {
@@ -83,6 +124,8 @@ export function HomeJsonLd() {
           price: CATALOG_PRICES.box100Price.toFixed(2),
           availability: "https://schema.org/InStock",
           seller: { "@id": STORE_ID },
+          shippingDetails: buildShippingDetails(),
+          hasMerchantReturnPolicy: buildReturnPolicy(),
         },
       },
       {
@@ -108,6 +151,8 @@ export function HomeJsonLd() {
               priceCurrency: "EUR",
               price: QUESO_LLANERO.pricePerKg.toFixed(2),
               availability: "https://schema.org/InStock",
+              shippingDetails: buildShippingDetails(),
+              hasMerchantReturnPolicy: buildReturnPolicy(),
             },
             {
               "@type": "Offer",
@@ -115,6 +160,8 @@ export function HomeJsonLd() {
               priceCurrency: "EUR",
               price: (QUESO_LLANERO.price500g ?? 0).toFixed(2),
               availability: "https://schema.org/InStock",
+              shippingDetails: buildShippingDetails(),
+              hasMerchantReturnPolicy: buildReturnPolicy(),
             },
           ],
         },
@@ -204,6 +251,8 @@ export function SeoPageJsonLd({ page }: { page: SeoPageData }) {
               priceCurrency: "EUR",
               price: CATALOG_PRICES.box50Price.toFixed(2),
               availability: "https://schema.org/InStock",
+              shippingDetails: buildShippingDetails(),
+              hasMerchantReturnPolicy: buildReturnPolicy(),
             },
             {
               "@type": "Offer",
@@ -211,6 +260,8 @@ export function SeoPageJsonLd({ page }: { page: SeoPageData }) {
               priceCurrency: "EUR",
               price: CATALOG_PRICES.box100Price.toFixed(2),
               availability: "https://schema.org/InStock",
+              shippingDetails: buildShippingDetails(),
+              hasMerchantReturnPolicy: buildReturnPolicy(),
             },
             {
               "@type": "Offer",
@@ -218,6 +269,8 @@ export function SeoPageJsonLd({ page }: { page: SeoPageData }) {
               priceCurrency: "EUR",
               price: CATALOG_PRICES.horecaBox100Price.toFixed(2),
               availability: "https://schema.org/InStock",
+              shippingDetails: buildShippingDetails(),
+              hasMerchantReturnPolicy: buildReturnPolicy(),
             },
           ],
         },
